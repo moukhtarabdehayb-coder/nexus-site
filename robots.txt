@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://nexus-site-3tw.pages.dev/sitemap.xml

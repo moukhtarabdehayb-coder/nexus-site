@@ -1,0 +1,513 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#0b1220" />
+  <meta name="description" content="NEXUS Life نموذج تفاعلي لتنظيم الدراسة والمهام والعادات اليومية، مع مؤقت للتركيز ومتابعة شخصية. تُحفظ البيانات محلياً في متصفحك.">
+  <link rel="canonical" href="https://nexus-site-3tw.pages.dev/nexus-life">
+  <link rel="icon" type="image/svg+xml" href="nexus-mark.svg">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="NEXUS">
+  <meta property="og:title" content="NEXUS Life | تنظيم الدراسة والمهام والعادات">
+  <meta property="og:description" content="نموذج تفاعلي من NEXUS لتنظيم الدراسة والمهام والعادات اليومية. البيانات محفوظة محلياً في متصفحك.">
+  <meta property="og:url" content="https://nexus-site-3tw.pages.dev/nexus-life">
+  <meta property="og:locale" content="ar_DZ">
+  <meta property="og:image" content="https://nexus-site-3tw.pages.dev/1da9e777-5c14-481a-a0c3-1c78c0915d08.png">
+  <meta property="og:image:alt" content="مشهد بصري لهوية ومشاريع NEXUS الرقمية">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="NEXUS Life | تنظيم الدراسة والمهام والعادات">
+  <meta name="twitter:description" content="نموذج تفاعلي من NEXUS لتنظيم الدراسة والمهام والعادات اليومية. البيانات محفوظة محلياً في متصفحك.">
+  <meta name="twitter:image" content="https://nexus-site-3tw.pages.dev/1da9e777-5c14-481a-a0c3-1c78c0915d08.png">
+  <title>NEXUS Life | تنظيم الدراسة والمهام والعادات</title>
+  <link rel="stylesheet" href="tailwind.min.css">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+  <style>
+    * { box-sizing: border-box; }
+    body { font-family: 'Tajawal', Arial, sans-serif; }
+    button, input, select { font: inherit; }
+    .glass { background: rgba(17, 28, 46, .82); border: 1px solid rgba(148,163,184,.13); backdrop-filter: blur(14px); }
+    .progress-fill { transition: width .35s ease; }
+    .prayer-btn { transition: .2s ease; }
+    .prayer-btn.done { background: rgba(16,185,129,.16); border-color: rgba(52,211,153,.55); color: #6ee7b7; }
+    .task-done .task-title { text-decoration: line-through; opacity: .5; }
+    .soft-scroll::-webkit-scrollbar { width: 6px; }
+    .soft-scroll::-webkit-scrollbar-thumb { background: #334155; border-radius: 8px; }
+    .focus-ring:focus-visible { outline: 2px solid #38bdf8; outline-offset: 3px; }
+    @media (prefers-reduced-motion: reduce) { *, *::before, *::after { transition-duration: .01ms !important; animation-duration: .01ms !important; } }
+  </style>
+</head>
+<body class="min-h-screen bg-[#080f1c] text-slate-100 selection:bg-sky-400/30">
+  <div class="pointer-events-none fixed inset-0 overflow-hidden" aria-hidden="true">
+    <div class="absolute -top-32 -right-24 h-80 w-80 rounded-full bg-sky-500/10 blur-3xl"></div>
+    <div class="absolute top-[45%] -left-24 h-72 w-72 rounded-full bg-emerald-500/10 blur-3xl"></div>
+  </div>
+
+  <main class="relative mx-auto max-w-6xl px-4 pb-10 pt-5 sm:px-6 lg:px-8">
+    <header class="glass rounded-3xl p-5 shadow-glow sm:p-7">
+      <div class="flex flex-col gap-6 md:flex-row md:items-center md:justify-between">
+        <div>
+          <div class="mb-3 inline-flex items-center gap-2 rounded-full border border-sky-400/20 bg-sky-400/10 px-3 py-1 text-xs font-bold text-sky-300">
+            <span class="h-2 w-2 rounded-full bg-sky-400"></span>
+            مساحة يومك، بتنظيمك
+          </div>
+          <div class="flex items-center gap-3">
+            <div class="grid h-12 w-12 place-items-center rounded-2xl bg-gradient-to-br from-sky-400 to-blue-600 text-xl font-black text-slate-950 shadow-lg shadow-sky-500/20">N</div>
+            <div>
+              <h1 class="text-2xl font-black tracking-tight sm:text-3xl">NEXUS <span class="text-sky-400">Life</span></h1>
+              <p class="mt-1 text-sm text-slate-400">خطوة صغيرة اليوم، تصنع فرقاً غداً.</p>
+              <a href="/" class="focus-ring mt-2 inline-flex rounded-md text-xs font-semibold text-sky-300 hover:text-sky-200">العودة إلى مشاريع NEXUS</a>
+            </div>
+          </div>
+        </div>
+        <div class="w-full rounded-2xl border border-white/10 bg-slate-950/40 p-4 md:max-w-xs">
+          <div class="mb-2 flex items-center justify-between text-sm">
+            <span class="font-semibold text-slate-300">إنجازك اليومي</span>
+            <strong id="overallPercent" class="text-lg text-sky-300">0%</strong>
+          </div>
+          <div class="h-2.5 overflow-hidden rounded-full bg-slate-800">
+            <div id="overallBar" class="progress-fill h-full rounded-full bg-gradient-to-l from-sky-400 to-emerald-400" style="width:0%"></div>
+          </div>
+          <p id="dateLabel" class="mt-3 text-xs text-slate-500"></p>
+        </div>
+      </div>
+    </header>
+
+    <section class="mt-6 grid gap-5 lg:grid-cols-2">
+      <section class="glass rounded-3xl p-5 sm:p-6" aria-labelledby="spiritTitle">
+        <div class="mb-5 flex items-center justify-between">
+          <div>
+            <p class="text-xs font-bold tracking-widest text-emerald-300">ركن الروح</p>
+            <h2 id="spiritTitle" class="mt-1 text-2xl font-extrabold">العبادات اليومية</h2>
+            <p class="mt-1 text-sm text-slate-400">تابع يومك بهدوء واستمرارية.</p>
+          </div>
+          <div class="grid h-12 w-12 place-items-center rounded-2xl bg-emerald-400/10 text-2xl">☘</div>
+        </div>
+
+        <div class="rounded-2xl border border-emerald-400/15 bg-emerald-400/[.04] p-4">
+          <div class="mb-3 flex items-center justify-between">
+            <h3 class="font-bold">الصلوات الخمس</h3>
+            <span id="prayerCount" class="text-xs font-semibold text-emerald-300">0 من 5</span>
+          </div>
+          <div id="prayerGrid" class="grid grid-cols-2 gap-2 sm:grid-cols-5">
+            <button class="prayer-btn focus-ring rounded-xl border border-slate-700 bg-slate-900/70 px-2 py-3 text-sm font-bold" data-prayer="الفجر" aria-pressed="false">الفجر</button>
+            <button class="prayer-btn focus-ring rounded-xl border border-slate-700 bg-slate-900/70 px-2 py-3 text-sm font-bold" data-prayer="الظهر" aria-pressed="false">الظهر</button>
+            <button class="prayer-btn focus-ring rounded-xl border border-slate-700 bg-slate-900/70 px-2 py-3 text-sm font-bold" data-prayer="العصر" aria-pressed="false">العصر</button>
+            <button class="prayer-btn focus-ring rounded-xl border border-slate-700 bg-slate-900/70 px-2 py-3 text-sm font-bold" data-prayer="المغرب" aria-pressed="false">المغرب</button>
+            <button class="prayer-btn focus-ring col-span-2 rounded-xl border border-slate-700 bg-slate-900/70 px-2 py-3 text-sm font-bold sm:col-span-1" data-prayer="العشاء" aria-pressed="false">العشاء</button>
+          </div>
+          <p class="mt-3 text-xs leading-5 text-slate-500">اضغط على الصلاة لتسجيل إنجازها، واضغط مرة أخرى لإلغاء التحديد إذا احتجت إلى تصحيح التسجيل.</p>
+        </div>
+
+        <div class="mt-4 rounded-2xl border border-white/10 bg-slate-950/35 p-4">
+          <div class="flex items-center justify-between gap-3">
+            <div>
+              <h3 class="font-bold">المسبحة الإلكترونية</h3>
+              <p class="mt-1 text-xs text-slate-500">اختر الذكر ثم اضغط للتسبيح.</p>
+            </div>
+            <span class="rounded-full bg-emerald-400/10 px-3 py-1 text-xs font-bold text-emerald-300">ذكر</span>
+          </div>
+          <label for="dhikrSelect" class="mb-2 mt-4 block text-xs font-semibold text-slate-400">الذكر الحالي</label>
+          <select id="dhikrSelect" class="focus-ring w-full rounded-xl border border-slate-700 bg-slate-900 px-3 py-3 text-sm text-slate-100">
+            <option>سبحان الله</option>
+            <option>الحمد لله</option>
+            <option>الله أكبر</option>
+            <option>أستغفر الله</option>
+          </select>
+          <div class="my-4 text-center">
+            <div id="tasbihCount" class="text-5xl font-black tabular-nums text-emerald-300">0</div>
+            <p class="mt-1 text-xs text-slate-500">عدد التسبيحات</p>
+          </div>
+          <div class="grid grid-cols-[1fr_auto] gap-2">
+            <button id="tasbihBtn" class="focus-ring rounded-xl bg-emerald-500 px-4 py-3 font-extrabold text-emerald-950 transition hover:bg-emerald-400 active:scale-[.98]">سبّح الآن</button>
+            <button id="resetTasbih" class="focus-ring rounded-xl border border-slate-700 px-4 py-3 text-sm font-bold text-slate-300 transition hover:bg-slate-800" aria-label="تصفير العداد">تصفير</button>
+          </div>
+        </div>
+      </section>
+
+      <section class="glass rounded-3xl p-5 sm:p-6" aria-labelledby="studyTitle">
+        <div class="mb-5 flex items-center justify-between">
+          <div>
+            <p class="text-xs font-bold tracking-widest text-sky-300">ركن العقل</p>
+            <h2 id="studyTitle" class="mt-1 text-2xl font-extrabold">الدراسة والمراجعة</h2>
+            <p class="mt-1 text-sm text-slate-400">ركّز على مهمة واحدة في كل مرة.</p>
+          </div>
+          <div class="grid h-12 w-12 place-items-center rounded-2xl bg-sky-400/10 text-2xl">✦</div>
+        </div>
+
+        <div class="rounded-2xl border border-sky-400/15 bg-sky-400/[.04] p-4">
+          <div class="mb-3 flex items-center justify-between">
+            <div>
+              <h3 class="font-bold">مؤقت التركيز</h3>
+              <p id="timerMode" class="mt-1 text-xs text-slate-500">وقت الدراسة · 25 دقيقة</p>
+            </div>
+            <span class="rounded-full bg-sky-400/10 px-3 py-1 text-xs font-bold text-sky-300">Pomodoro</span>
+          </div>
+          <div class="py-3 text-center">
+            <div id="timerDisplay" class="text-6xl font-black tracking-tight tabular-nums text-sky-300 sm:text-7xl" role="timer" aria-live="off">25:00</div>
+            <div class="mx-auto mt-4 h-2 max-w-xs overflow-hidden rounded-full bg-slate-800">
+              <div id="timerBar" class="progress-fill h-full rounded-full bg-sky-400" style="width:100%"></div>
+            </div>
+          </div>
+          <div class="mt-4 grid grid-cols-3 gap-2">
+            <button id="startPause" class="focus-ring rounded-xl bg-sky-400 px-3 py-3 text-sm font-extrabold text-slate-950 transition hover:bg-sky-300">ابدأ</button>
+            <button id="resetTimer" class="focus-ring rounded-xl border border-slate-700 px-3 py-3 text-sm font-bold text-slate-300 transition hover:bg-slate-800">إعادة ضبط</button>
+            <button id="switchMode" class="focus-ring rounded-xl border border-slate-700 px-3 py-3 text-sm font-bold text-slate-300 transition hover:bg-slate-800">وقت الراحة</button>
+          </div>
+          <p class="mt-3 text-center text-xs text-slate-500">25 دقيقة تركيز، ثم 5 دقائق راحة. يمكنك التبديل يدوياً.</p>
+        </div>
+
+        <div class="mt-4 rounded-2xl border border-white/10 bg-slate-950/35 p-4">
+          <div class="mb-3 flex items-center justify-between">
+            <div>
+              <h3 class="font-bold">مهام الدراسة</h3>
+              <p id="taskSummary" class="mt-1 text-xs text-slate-500">لا توجد مهام بعد.</p>
+            </div>
+            <span class="rounded-full bg-sky-400/10 px-3 py-1 text-xs font-bold text-sky-300">قائمة اليوم</span>
+          </div>
+          <form id="taskForm" class="flex gap-2">
+            <label for="taskInput" class="sr-only">اكتب درساً أو واجباً</label>
+            <input id="taskInput" maxlength="120" autocomplete="off" placeholder="مثلاً: مراجعة درس الرياضيات..." class="focus-ring min-w-0 flex-1 rounded-xl border border-slate-700 bg-slate-900 px-3 py-3 text-sm text-slate-100 placeholder:text-slate-600" />
+            <button class="focus-ring rounded-xl bg-sky-400 px-4 py-3 text-sm font-extrabold text-slate-950 transition hover:bg-sky-300" type="submit">إضافة</button>
+          </form>
+          <ul id="taskList" class="soft-scroll mt-3 max-h-64 space-y-2 overflow-y-auto" aria-label="قائمة المهام"></ul>
+        </div>
+      </section>
+    </section>
+
+    <footer class="mt-7 flex flex-col items-center justify-between gap-2 border-t border-white/10 py-5 text-center text-xs text-slate-500 sm:flex-row">
+      <p>مشروع من <a href="/" class="font-bold text-slate-300 hover:text-sky-300">NEXUS</a> · Discover . Learn . Enjoy</p>
+      <p>بياناتك محفوظة محلياً على هذا الجهاز.</p>
+    </footer>
+  </main>
+
+  <div id="toast" class="pointer-events-none fixed bottom-5 left-1/2 z-50 -translate-x-1/2 translate-y-4 rounded-full border border-slate-700 bg-slate-900 px-4 py-2 text-sm font-semibold text-slate-100 opacity-0 shadow-xl transition-all" role="status" aria-live="polite"></div>
+
+  <script>
+    'use strict';
+
+    const STORAGE_KEY = 'nexus-life-v1';
+    const TODAY = new Date().toLocaleDateString('en-CA');
+    const $ = (id) => document.getElementById(id);
+
+    const defaultState = () => ({
+      date: TODAY,
+      prayers: { الفجر: false, الظهر: false, العصر: false, المغرب: false, العشاء: false },
+      tasbih: { count: 0, dhikr: 'سبحان الله' },
+      tasks: [],
+      timer: { mode: 'study', remaining: 25 * 60, running: false, endAt: null }
+    });
+
+    function loadState() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (!raw) return defaultState();
+        const parsed = JSON.parse(raw);
+        const fresh = defaultState();
+        if (parsed.date !== TODAY) return fresh;
+        return {
+          ...fresh,
+          ...parsed,
+          prayers: { ...fresh.prayers, ...(parsed.prayers || {}) },
+          tasbih: { ...fresh.tasbih, ...(parsed.tasbih || {}) },
+          tasks: Array.isArray(parsed.tasks) ? parsed.tasks : [],
+          timer: { ...fresh.timer, ...(parsed.timer || {}) }
+        };
+      } catch (error) {
+        console.warn('تعذر تحميل البيانات المحفوظة:', error);
+        return defaultState();
+      }
+    }
+
+    let state = loadState();
+    let toastTimeout = null;
+    let ticker = null;
+    let audioContext = null;
+
+    function saveState() {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+      } catch (error) {
+        showToast('تعذر حفظ البيانات في المتصفح.');
+        console.error(error);
+      }
+    }
+
+    function showToast(message) {
+      const toast = $('toast');
+      toast.textContent = message;
+      toast.classList.remove('opacity-0', 'translate-y-4');
+      toast.classList.add('opacity-100', 'translate-y-0');
+      clearTimeout(toastTimeout);
+      toastTimeout = setTimeout(() => {
+        toast.classList.add('opacity-0', 'translate-y-4');
+        toast.classList.remove('opacity-100', 'translate-y-0');
+      }, 2200);
+    }
+
+    function playChime() {
+      try {
+        const AudioCtx = window.AudioContext || window.webkitAudioContext;
+        if (!AudioCtx) return;
+        audioContext = audioContext || new AudioCtx();
+        if (audioContext.state === 'suspended') audioContext.resume();
+        const oscillator = audioContext.createOscillator();
+        const gain = audioContext.createGain();
+        oscillator.connect(gain);
+        gain.connect(audioContext.destination);
+        oscillator.type = 'sine';
+        oscillator.frequency.setValueAtTime(660, audioContext.currentTime);
+        oscillator.frequency.setValueAtTime(880, audioContext.currentTime + 0.16);
+        gain.gain.setValueAtTime(0.0001, audioContext.currentTime);
+        gain.gain.exponentialRampToValueAtTime(0.16, audioContext.currentTime + 0.03);
+        gain.gain.exponentialRampToValueAtTime(0.0001, audioContext.currentTime + 0.55);
+        oscillator.start();
+        oscillator.stop(audioContext.currentTime + 0.58);
+      } catch (error) {
+        console.warn('الصوت غير متاح في هذا المتصفح:', error);
+      }
+    }
+
+    function renderPrayers() {
+      let done = 0;
+      document.querySelectorAll('[data-prayer]').forEach((button) => {
+        const completed = Boolean(state.prayers[button.dataset.prayer]);
+        button.classList.toggle('done', completed);
+        button.setAttribute('aria-pressed', String(completed));
+        if (completed) {
+          done++;
+          button.innerHTML = `${button.dataset.prayer} <span aria-hidden="true">✓</span>`;
+        } else {
+          button.textContent = button.dataset.prayer;
+        }
+      });
+      $('prayerCount').textContent = `${done} من 5`;
+      return done;
+    }
+
+    function renderTasbih() {
+      $('tasbihCount').textContent = state.tasbih.count;
+      $('dhikrSelect').value = state.tasbih.dhikr;
+    }
+
+    function renderTasks() {
+      const list = $('taskList');
+      list.replaceChildren();
+      if (state.tasks.length === 0) {
+        const empty = document.createElement('li');
+        empty.className = 'rounded-xl border border-dashed border-slate-700 px-3 py-5 text-center text-sm text-slate-500';
+        empty.textContent = 'قائمتك فارغة. أضف أول مهمة لتبدأ.';
+        list.appendChild(empty);
+      } else {
+        state.tasks.forEach((task) => {
+          const item = document.createElement('li');
+          item.className = `flex items-center gap-3 rounded-xl border border-slate-800 bg-slate-900/70 px-3 py-3 ${task.done ? 'task-done' : ''}`;
+
+          const checkbox = document.createElement('input');
+          checkbox.type = 'checkbox';
+          checkbox.checked = Boolean(task.done);
+          checkbox.className = 'h-4 w-4 shrink-0 cursor-pointer accent-sky-400';
+          checkbox.setAttribute('aria-label', `إنجاز المهمة: ${task.title}`);
+          checkbox.addEventListener('change', () => {
+            const found = state.tasks.find((t) => t.id === task.id);
+            if (found) found.done = checkbox.checked;
+            saveState();
+            renderTasks();
+            updateProgress();
+          });
+
+          const title = document.createElement('span');
+          title.className = 'task-title min-w-0 flex-1 break-words text-sm text-slate-200';
+          title.textContent = task.title;
+
+          const remove = document.createElement('button');
+          remove.type = 'button';
+          remove.className = 'focus-ring rounded-lg px-2 py-1 text-xs font-bold text-slate-500 transition hover:bg-rose-400/10 hover:text-rose-300';
+          remove.textContent = 'حذف';
+          remove.setAttribute('aria-label', `حذف المهمة: ${task.title}`);
+          remove.addEventListener('click', () => {
+            state.tasks = state.tasks.filter((t) => t.id !== task.id);
+            saveState();
+            renderTasks();
+            updateProgress();
+            showToast('تم حذف المهمة.');
+          });
+
+          item.append(checkbox, title, remove);
+          list.appendChild(item);
+        });
+      }
+      const completed = state.tasks.filter((task) => task.done).length;
+      $('taskSummary').textContent = state.tasks.length
+        ? `${completed} من ${state.tasks.length} مهام مكتملة`
+        : 'لا توجد مهام بعد.';
+    }
+
+    function updateProgress() {
+      const prayerDone = Object.values(state.prayers).filter(Boolean).length;
+      const taskDone = state.tasks.filter((task) => task.done).length;
+      const taskRatio = state.tasks.length ? taskDone / state.tasks.length : 0;
+      // Overall daily progress: prayers are 50%, study tasks are 50%.
+      const percent = Math.round(((prayerDone / 5) + taskRatio) * 50);
+      $('overallPercent').textContent = `${percent}%`;
+      $('overallBar').style.width = `${percent}%`;
+    }
+
+    const STUDY_SECONDS = 25 * 60;
+    const BREAK_SECONDS = 5 * 60;
+
+    function timerDuration() {
+      return state.timer.mode === 'study' ? STUDY_SECONDS : BREAK_SECONDS;
+    }
+
+    function timerRemainingNow() {
+      if (!state.timer.running || !state.timer.endAt) return state.timer.remaining;
+      return Math.max(0, Math.ceil((state.timer.endAt - Date.now()) / 1000));
+    }
+
+    function renderTimer() {
+      const remaining = timerRemainingNow();
+      const minutes = Math.floor(remaining / 60);
+      const seconds = remaining % 60;
+      $('timerDisplay').textContent = `${String(minutes).padStart(2, '0')}:${String(seconds).padStart(2, '0')}`;
+      $('timerMode').textContent = state.timer.mode === 'study' ? 'وقت الدراسة · 25 دقيقة' : 'وقت الراحة · 5 دقائق';
+      $('timerBar').style.width = `${Math.max(0, Math.min(100, (remaining / timerDuration()) * 100))}%`;
+      $('startPause').textContent = state.timer.running ? 'إيقاف مؤقت' : (remaining === 0 ? 'ابدأ من جديد' : 'ابدأ');
+      $('switchMode').textContent = state.timer.mode === 'study' ? 'وقت الراحة' : 'وقت الدراسة';
+    }
+
+    function finishTimer() {
+      state.timer.running = false;
+      state.timer.endAt = null;
+      state.timer.remaining = 0;
+      saveState();
+      renderTimer();
+      playChime();
+      showToast(state.timer.mode === 'study' ? 'انتهى وقت التركيز! خذ استراحة قصيرة.' : 'انتهت الاستراحة. يمكنك العودة للدراسة.');
+    }
+
+    function tick() {
+      if (!state.timer.running) return;
+      const remaining = timerRemainingNow();
+      if (remaining <= 0) finishTimer();
+      else renderTimer();
+    }
+
+    function startTimer() {
+      if (state.timer.remaining <= 0) state.timer.remaining = timerDuration();
+      state.timer.running = true;
+      state.timer.endAt = Date.now() + state.timer.remaining * 1000;
+      saveState();
+      renderTimer();
+      if (!ticker) ticker = setInterval(tick, 250);
+    }
+
+    function pauseTimer() {
+      state.timer.remaining = timerRemainingNow();
+      state.timer.running = false;
+      state.timer.endAt = null;
+      saveState();
+      renderTimer();
+    }
+
+    function resetTimer() {
+      state.timer.running = false;
+      state.timer.endAt = null;
+      state.timer.remaining = timerDuration();
+      saveState();
+      renderTimer();
+    }
+
+    function switchTimerMode() {
+      state.timer.mode = state.timer.mode === 'study' ? 'break' : 'study';
+      state.timer.running = false;
+      state.timer.endAt = null;
+      state.timer.remaining = timerDuration();
+      saveState();
+      renderTimer();
+    }
+
+    document.querySelectorAll('[data-prayer]').forEach((button) => {
+      button.addEventListener('click', () => {
+        const name = button.dataset.prayer;
+        state.prayers[name] = !state.prayers[name];
+        saveState();
+        renderPrayers();
+        updateProgress();
+      });
+    });
+
+    $('dhikrSelect').addEventListener('change', (event) => {
+      state.tasbih.dhikr = event.target.value;
+      saveState();
+    });
+
+    $('tasbihBtn').addEventListener('click', () => {
+      state.tasbih.count += 1;
+      saveState();
+      renderTasbih();
+      if (state.tasbih.count % 33 === 0) showToast(`أحسنت! ${state.tasbih.count} تسبيحة.`);
+    });
+
+    $('resetTasbih').addEventListener('click', () => {
+      state.tasbih.count = 0;
+      saveState();
+      renderTasbih();
+      showToast('تم تصفير العداد.');
+    });
+
+    $('taskForm').addEventListener('submit', (event) => {
+      event.preventDefault();
+      const input = $('taskInput');
+      const title = input.value.trim();
+      if (!title) {
+        showToast('اكتب اسم المهمة أولاً.');
+        input.focus();
+        return;
+      }
+      state.tasks.unshift({
+        id: (window.crypto && crypto.randomUUID) ? crypto.randomUUID() : `${Date.now()}-${Math.random().toString(16).slice(2)}`,
+        title,
+        done: false
+      });
+      input.value = '';
+      saveState();
+      renderTasks();
+      updateProgress();
+      input.focus();
+    });
+
+    $('startPause').addEventListener('click', () => {
+      if (state.timer.running) pauseTimer();
+      else startTimer();
+    });
+    $('resetTimer').addEventListener('click', resetTimer);
+    $('switchMode').addEventListener('click', switchTimerMode);
+
+    document.addEventListener('visibilitychange', () => {
+      if (!document.hidden) tick();
+    });
+    window.addEventListener('beforeunload', saveState);
+
+    $('dateLabel').textContent = new Intl.DateTimeFormat('ar', {
+      weekday: 'long', year: 'numeric', month: 'long', day: 'numeric'
+    }).format(new Date());
+    renderPrayers();
+    renderTasbih();
+    renderTasks();
+    updateProgress();
+    if (state.timer.running) {
+      if (!state.timer.endAt) {
+        state.timer.endAt = Date.now() + state.timer.remaining * 1000;
+      }
+      ticker = setInterval(tick, 250);
+      tick();
+    } else {
+      renderTimer();
+    }
+    saveState();
+  </script>
+</body>
+</html>

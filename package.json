@@ -1,0 +1,12 @@
+{
+  "name": "nexus-site",
+  "private": true,
+  "version": "1.0.0",
+  "scripts": {
+    "build": "npm run build:css",
+    "build:css": "tailwindcss -c ./tailwind.config.js -i ./tailwind.input.css -o ./tailwind.min.css --minify"
+  },
+  "devDependencies": {
+    "tailwindcss": "3.4.17"
+  }
+}

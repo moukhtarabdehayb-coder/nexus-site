@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128">
+  <defs>
+    <linearGradient id="frame" x1="18" y1="18" x2="110" y2="110" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#75f0ff"/>
+      <stop offset=".52" stop-color="#08b7ed"/>
+      <stop offset="1" stop-color="#7662ff"/>
+    </linearGradient>
+    <linearGradient id="monogram" x1="34" y1="38" x2="94" y2="91" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#d9fbff"/>
+      <stop offset=".48" stop-color="#35d8ff"/>
+      <stop offset="1" stop-color="#a99aff"/>
+    </linearGradient>
+  </defs>
+  <rect x="5" y="5" width="118" height="118" rx="32" fill="#071323" stroke="url(#frame)" stroke-width="2"/>
+  <path d="M35 89V39l58 50V39" fill="none" stroke="url(#monogram)" stroke-linecap="round" stroke-linejoin="round" stroke-width="11"/>
+  <path d="M25 64h8m62 0h8" stroke="#5fe4ff" stroke-linecap="round" stroke-width="3" opacity=".8"/>
+  <circle cx="35" cy="39" r="4" fill="#d9fbff"/>
+  <circle cx="93" cy="89" r="4" fill="#a99aff"/>
+</svg>
