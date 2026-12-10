@@ -1,0 +1,812 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#080D1A">
+  <meta name="description" content="لوحة NEXUS الصادقة لمتابعة السجلات التي يضيفها مدير مساحة العمل محلياً.">
+  <meta name="robots" content="noindex, nofollow">
+  <title>NEXUS Dashboard — مساحة عمل صادقة</title>
+  <link rel="icon" type="image/svg+xml" href="nexus-mark.svg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      color-scheme: dark;
+      --bg: #080d1a;
+      --sidebar: #0a1020;
+      --surface: #111827;
+      --surface-2: #151f30;
+      --surface-3: #0d1524;
+      --line: rgba(148, 163, 184, .14);
+      --line-strong: rgba(148, 163, 184, .24);
+      --text: #eef3fb;
+      --muted: #9aa8bc;
+      --subtle: #718198;
+      --cyan: #06b6d4;
+      --violet: #8b5cf6;
+      --green: #34d399;
+      --amber: #fbbf24;
+      --red: #fb7185;
+      --shadow: 0 20px 60px rgba(0, 0, 0, .25);
+      --radius: 16px;
+      font-family: "Cairo", "Segoe UI", Tahoma, sans-serif;
+    }
+    :root[data-theme="light"] {
+      color-scheme: light;
+      --bg: #f4f7fb;
+      --sidebar: #fff;
+      --surface: #fff;
+      --surface-2: #f1f5f9;
+      --surface-3: #f8fafc;
+      --line: rgba(51, 65, 85, .12);
+      --line-strong: rgba(51, 65, 85, .22);
+      --text: #172033;
+      --muted: #526179;
+      --subtle: #718096;
+      --shadow: 0 18px 48px rgba(22, 34, 55, .08);
+    }
+    * { box-sizing: border-box; }
+    [hidden] { display: none !important; }
+    html { min-width: 320px; background: var(--bg); scroll-behavior: smooth; }
+    body {
+      min-height: 100vh;
+      margin: 0;
+      overflow-x: hidden;
+      color: var(--text);
+      background:
+        radial-gradient(ellipse at 92% -12%, rgba(139, 92, 246, .13), transparent 34rem),
+        radial-gradient(ellipse at 8% 35%, rgba(6, 182, 212, .06), transparent 30rem),
+        var(--bg);
+      font: 400 14px/1.7 "Cairo", "Segoe UI", Tahoma, sans-serif;
+    }
+    button, input, select, textarea { font: inherit; }
+    button { color: inherit; }
+    a { color: inherit; text-decoration: none; }
+    button:focus-visible, a:focus-visible, input:focus-visible, select:focus-visible, textarea:focus-visible {
+      outline: 3px solid rgba(6, 182, 212, .82);
+      outline-offset: 3px;
+    }
+    .icon { width: 19px; height: 19px; flex: 0 0 auto; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+    .sr-only { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0, 0, 0, 0); white-space: nowrap; border: 0; }
+    .shell { min-height: 100vh; }
+    .sidebar {
+      position: fixed; z-index: 20; inset-block: 0; inset-inline-start: 0;
+      display: flex; flex-direction: column; width: 258px; padding: 20px 14px 14px;
+      border-inline-end: 1px solid var(--line); background: var(--sidebar);
+      transition: transform .18s ease;
+    }
+    .brand { display: flex; align-items: center; gap: 11px; padding: 4px 10px 24px; }
+    .brand-mark {
+      display: grid; width: 42px; height: 42px; flex: 0 0 auto; place-items: center;
+      border: 1px solid rgba(6, 182, 212, .38); border-radius: 14px;
+      color: #b6f4ff; background: linear-gradient(145deg, rgba(6, 182, 212, .2), rgba(139, 92, 246, .2));
+      box-shadow: inset 0 1px rgba(255,255,255,.1), 0 0 25px rgba(6, 182, 212, .08);
+    }
+    .brand-mark .icon { width: 24px; height: 24px; }
+    .brand-title { display: block; font-size: 15px; font-weight: 800; letter-spacing: .13em; }
+    .brand-subtitle { display: block; color: var(--muted); font-size: 10px; letter-spacing: .08em; }
+    .nav-caption { padding: 9px 12px 7px; color: var(--subtle); font-size: 10px; font-weight: 800; letter-spacing: .1em; }
+    .side-nav { display: grid; gap: 4px; }
+    .nav-link {
+      display: flex; align-items: center; gap: 11px; width: 100%; min-height: 43px;
+      padding: 0 12px; border: 1px solid transparent; border-radius: 11px;
+      color: var(--muted); background: transparent; text-align: start; cursor: pointer;
+      transition: color .15s ease, background .15s ease, border-color .15s ease;
+    }
+    .nav-link:hover { color: var(--text); background: var(--surface-2); }
+    .nav-link[aria-current="page"] {
+      border-color: rgba(6, 182, 212, .18); color: var(--text);
+      background: linear-gradient(100deg, rgba(6, 182, 212, .12), rgba(139, 92, 246, .1));
+      box-shadow: inset -2px 0 var(--cyan);
+    }
+    .nav-link[aria-current="page"] .icon { color: var(--cyan); }
+    .side-spacer { flex: 1; min-height: 12px; }
+    .site-link {
+      display: flex; align-items: center; gap: 9px; margin: 12px 4px; padding: 10px 11px;
+      border: 1px solid var(--line); border-radius: 11px; color: var(--muted); font-size: 12px;
+    }
+    .site-link:hover { border-color: var(--line-strong); color: var(--text); background: var(--surface-2); }
+    .operator-card { display: flex; align-items: center; gap: 10px; padding: 13px 8px 3px; border-top: 1px solid var(--line); }
+    .operator-mark { display: grid; width: 34px; height: 34px; place-items: center; border: 1px solid var(--line-strong); border-radius: 50%; color: var(--cyan); background: var(--surface-2); }
+    .operator-title { display: block; font-size: 12px; font-weight: 700; }
+    .operator-subtitle { display: block; color: var(--muted); font-size: 10px; }
+    .main-shell { min-height: 100vh; margin-inline-start: 258px; }
+    .topbar {
+      position: sticky; top: 0; z-index: 15; display: flex; align-items: center; gap: 14px;
+      min-height: 72px; padding: 12px clamp(16px, 3vw, 36px);
+      border-bottom: 1px solid var(--line); background: color-mix(in srgb, var(--bg) 88%, transparent);
+      backdrop-filter: blur(16px);
+    }
+    .mobile-menu { display: none; }
+    .page-heading { min-width: 155px; }
+    .breadcrumbs { color: var(--subtle); font-size: 10px; }
+    .page-title { margin: 1px 0 0; font-size: 16px; font-weight: 800; line-height: 1.35; }
+    .top-tools { display: flex; align-items: center; gap: 8px; margin-inline-start: auto; }
+    .search-box { position: relative; display: flex; align-items: center; }
+    .search-box .icon { position: absolute; inset-inline-start: 11px; color: var(--subtle); pointer-events: none; }
+    .search-input {
+      width: min(27vw, 260px); min-height: 38px; padding: 7px 37px 7px 10px;
+      border: 1px solid var(--line); border-radius: 10px; color: var(--text);
+      background: var(--surface); outline-offset: 2px;
+    }
+    .search-input::placeholder { color: var(--subtle); }
+    .icon-button, .primary-button, .secondary-button, .ghost-button {
+      display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+      min-height: 38px; padding: 0 12px; border: 1px solid var(--line); border-radius: 10px;
+      color: var(--muted); background: var(--surface); cursor: pointer;
+      transition: transform .15s ease, color .15s ease, border-color .15s ease, background .15s ease;
+    }
+    .icon-button { width: 39px; padding: 0; }
+    .icon-button:hover, .secondary-button:hover, .ghost-button:hover { border-color: var(--line-strong); color: var(--text); background: var(--surface-2); }
+    .primary-button { border-color: rgba(6, 182, 212, .35); color: #e8fcff; background: linear-gradient(110deg, #0891b2, #6d4ce5); font-weight: 700; }
+    .primary-button:hover { transform: translateY(-1px); filter: brightness(1.08); }
+    .main-content { max-width: 1500px; margin: auto; padding: 30px clamp(16px, 3vw, 36px) 48px; }
+    .view { display: none; animation: appear .18s ease both; }
+    .view.is-active { display: block; }
+    @keyframes appear { from { opacity: 0; transform: translateY(4px); } to { opacity: 1; transform: none; } }
+    .hero {
+      position: relative; display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 24px;
+      align-items: center; min-height: 182px; padding: 27px 30px; overflow: hidden;
+      border: 1px solid var(--line); border-radius: 20px;
+      background: linear-gradient(115deg, rgba(6, 182, 212, .1), rgba(139, 92, 246, .09) 52%, var(--surface) 100%);
+      box-shadow: var(--shadow);
+    }
+    .hero::after {
+      position: absolute; inset-inline-end: 34%; top: -90px; width: 250px; height: 250px;
+      border: 1px solid rgba(6, 182, 212, .11); border-radius: 50%;
+      box-shadow: 0 0 0 28px rgba(6, 182, 212, .025), 0 0 0 58px rgba(139, 92, 246, .025);
+      content: ""; pointer-events: none;
+    }
+    .eyebrow { display: inline-flex; align-items: center; gap: 7px; color: #9beaf5; font-size: 11px; font-weight: 700; }
+    .pulse { width: 7px; height: 7px; border-radius: 50%; background: var(--cyan); box-shadow: 0 0 12px rgba(6, 182, 212, .7); }
+    .hero h2 { margin: 9px 0 5px; font-size: clamp(22px, 3vw, 30px); line-height: 1.35; }
+    .hero p { max-width: 700px; margin: 0; color: var(--muted); font-size: 13px; }
+    .hero-actions { position: relative; z-index: 1; display: flex; flex-wrap: wrap; gap: 8px; }
+    .truth-note {
+      display: flex; align-items: flex-start; gap: 11px; margin-top: 17px; padding: 13px 15px;
+      border: 1px solid rgba(6, 182, 212, .22); border-radius: 13px;
+      color: var(--muted); background: rgba(6, 182, 212, .055); font-size: 12px;
+    }
+    .truth-note .icon { margin-top: 2px; color: var(--cyan); }
+    .truth-note strong { color: var(--text); }
+    .section-heading { display: flex; align-items: flex-end; justify-content: space-between; gap: 15px; margin: 29px 0 14px; }
+    .section-heading h2, .section-heading h1 { margin: 0; font-size: 19px; }
+    .section-heading p { margin: 3px 0 0; color: var(--muted); font-size: 12px; }
+    .kpi-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 13px; margin-top: 20px; }
+    .card, .kpi {
+      border: 1px solid var(--line); border-radius: var(--radius); background: var(--surface);
+      box-shadow: 0 10px 30px rgba(0, 0, 0, .08);
+    }
+    .kpi { min-height: 129px; padding: 16px; }
+    .kpi-top { display: flex; align-items: center; justify-content: space-between; gap: 8px; color: var(--muted); font-size: 11px; font-weight: 700; }
+    .kpi-icon { display: grid; width: 34px; height: 34px; place-items: center; border: 1px solid rgba(6, 182, 212, .15); border-radius: 10px; color: var(--cyan); background: rgba(6, 182, 212, .08); }
+    .kpi-value { display: block; margin-top: 8px; font-size: 26px; font-weight: 800; line-height: 1.2; }
+    .kpi-caption { display: block; margin-top: 3px; color: var(--subtle); font-size: 10px; }
+    .overview-grid { display: grid; grid-template-columns: minmax(0, 1.5fr) minmax(280px, .85fr); gap: 14px; margin-top: 14px; }
+    .card { padding: 18px; }
+    .card-heading { display: flex; align-items: flex-start; justify-content: space-between; gap: 12px; }
+    .card-heading h3 { margin: 0; font-size: 14px; }
+    .card-heading p { margin: 3px 0 0; color: var(--muted); font-size: 11px; }
+    .tag { display: inline-flex; align-items: center; gap: 6px; min-height: 25px; padding: 2px 9px; border: 1px solid var(--line); border-radius: 999px; color: var(--muted); background: var(--surface-3); font-size: 10px; white-space: nowrap; }
+    .tag.local { border-color: rgba(6, 182, 212, .19); color: #8ce7f1; background: rgba(6, 182, 212, .07); }
+    .tag.planned { border-color: rgba(139, 92, 246, .2); color: #c4b5fd; background: rgba(139, 92, 246, .08); }
+    .empty-state {
+      display: grid; min-height: 230px; place-items: center; align-content: center;
+      padding: 28px 18px; text-align: center;
+    }
+    .empty-visual {
+      display: grid; width: 62px; height: 62px; place-items: center; margin-bottom: 12px;
+      border: 1px solid rgba(6, 182, 212, .2); border-radius: 19px; color: var(--cyan);
+      background: radial-gradient(circle at 30% 20%, rgba(6, 182, 212, .2), rgba(139, 92, 246, .1));
+      box-shadow: 0 0 35px rgba(6, 182, 212, .06);
+    }
+    .empty-visual .icon { width: 27px; height: 27px; }
+    .empty-state h3 { margin: 0; font-size: 16px; }
+    .empty-state p { max-width: 470px; margin: 5px 0 14px; color: var(--muted); font-size: 12px; }
+    .value-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; margin-top: 14px; }
+    .value-card { display: flex; gap: 13px; min-height: 130px; padding: 17px; }
+    .value-mark { display: grid; width: 38px; height: 38px; flex: 0 0 auto; place-items: center; border: 1px solid var(--line); border-radius: 12px; color: var(--violet); background: rgba(139, 92, 246, .09); }
+    .value-card h3 { margin: 0; font-size: 13px; }
+    .value-card p { margin: 5px 0 0; color: var(--muted); font-size: 11px; }
+    .readiness { display: grid; gap: 12px; margin-top: 14px; }
+    .readiness-row { display: flex; align-items: center; gap: 10px; padding: 11px 12px; border: 1px solid var(--line); border-radius: 11px; background: var(--surface-3); }
+    .readiness-row .icon { color: var(--cyan); }
+    .readiness-copy { flex: 1; }
+    .readiness-copy strong { display: block; font-size: 11px; }
+    .readiness-copy small { display: block; color: var(--muted); font-size: 10px; }
+    .readiness-row .tag { margin-inline-start: auto; }
+    .record-list { display: grid; gap: 9px; margin-top: 15px; }
+    .record {
+      display: flex; align-items: flex-start; gap: 12px; padding: 13px;
+      border: 1px solid var(--line); border-radius: 12px; background: var(--surface-3);
+    }
+    .record-icon { display: grid; width: 34px; height: 34px; flex: 0 0 auto; place-items: center; border-radius: 10px; color: var(--cyan); background: rgba(6, 182, 212, .08); }
+    .record-body { min-width: 0; flex: 1; }
+    .record-title { margin: 0; font-size: 12px; font-weight: 700; overflow-wrap: anywhere; }
+    .record-description { margin: 3px 0 0; color: var(--muted); font-size: 11px; white-space: pre-wrap; overflow-wrap: anywhere; }
+    .record-meta { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 7px; }
+    .record-actions { display: flex; align-items: center; gap: 6px; }
+    .delete-button { display: grid; width: 34px; height: 34px; place-items: center; border: 1px solid var(--line); border-radius: 9px; color: var(--muted); background: transparent; cursor: pointer; }
+    .delete-button:hover { border-color: rgba(251, 113, 133, .4); color: var(--red); background: rgba(251, 113, 133, .06); }
+    .status-line { display: flex; flex-wrap: wrap; gap: 9px; margin-top: 16px; }
+    .status-item { display: inline-flex; align-items: center; gap: 7px; color: var(--muted); font-size: 10px; }
+    .status-dot { width: 7px; height: 7px; border-radius: 50%; background: var(--amber); }
+    .empty-page { margin-top: 15px; }
+    .panel-grid { display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(280px, .9fr); gap: 14px; margin-top: 15px; }
+    .info-list { display: grid; gap: 10px; margin-top: 14px; }
+    .info-row { display: flex; align-items: center; justify-content: space-between; gap: 14px; padding-bottom: 10px; border-bottom: 1px solid var(--line); color: var(--muted); font-size: 11px; }
+    .info-row:last-child { padding-bottom: 0; border: 0; }
+    .info-row strong { color: var(--text); font-weight: 600; text-align: end; }
+    .footer-note { margin-top: 26px; color: var(--subtle); font-size: 10px; text-align: center; }
+    .overlay { position: fixed; z-index: 19; inset: 0; background: rgba(0, 0, 0, .6); }
+    .modal-backdrop { position: fixed; z-index: 50; inset: 0; display: grid; place-items: center; padding: 16px; background: rgba(2, 6, 15, .76); backdrop-filter: blur(5px); }
+    .modal { width: min(100%, 560px); max-height: min(90vh, 760px); overflow: auto; border: 1px solid var(--line-strong); border-radius: 18px; background: var(--surface); box-shadow: var(--shadow); }
+    .modal-header { display: flex; align-items: flex-start; justify-content: space-between; gap: 12px; padding: 18px 20px; border-bottom: 1px solid var(--line); }
+    .modal-header h2 { margin: 0; font-size: 17px; }
+    .modal-header p { margin: 3px 0 0; color: var(--muted); font-size: 11px; }
+    .form { display: grid; gap: 13px; padding: 19px 20px 20px; }
+    .field-group { display: grid; gap: 5px; }
+    .field-group label { font-size: 11px; font-weight: 700; }
+    .field-group input, .field-group select, .field-group textarea {
+      width: 100%; min-height: 42px; padding: 9px 11px; border: 1px solid var(--line-strong);
+      border-radius: 10px; color: var(--text); background: var(--surface-3);
+    }
+    .field-group textarea { min-height: 95px; resize: vertical; }
+    .form-hint { color: var(--muted); font-size: 10px; }
+    .form-error { color: var(--red); font-size: 11px; }
+    .form-actions { display: flex; justify-content: flex-start; gap: 8px; margin-top: 2px; }
+    .toast { position: fixed; z-index: 70; inset-inline: 16px; bottom: 18px; display: flex; justify-content: center; pointer-events: none; }
+    .toast-message { max-width: min(100%, 500px); padding: 10px 15px; border: 1px solid var(--line-strong); border-radius: 11px; color: var(--text); background: var(--surface-2); box-shadow: var(--shadow); font-size: 12px; }
+    @media (max-width: 1050px) {
+      .kpi-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .overview-grid, .panel-grid { grid-template-columns: 1fr; }
+    }
+    @media (max-width: 760px) {
+      .sidebar { transform: translateX(110%); box-shadow: var(--shadow); }
+      .sidebar.is-open { transform: translateX(0); }
+      .main-shell { margin-inline-start: 0; }
+      .topbar { min-height: 62px; gap: 9px; padding: 9px 13px; }
+      .mobile-menu { display: inline-flex; }
+      .page-heading { min-width: 0; }
+      .breadcrumbs { display: none; }
+      .page-title { font-size: 14px; }
+      .search-box { display: none; }
+      .top-tools { gap: 6px; }
+      .main-content { padding: 19px 13px 35px; }
+      .hero { grid-template-columns: 1fr; min-height: 0; padding: 21px 18px; }
+      .hero::after { inset-inline-end: -40px; }
+      .hero-actions { align-items: stretch; }
+      .hero-actions button { flex: 1; }
+      .section-heading { align-items: flex-start; flex-direction: column; }
+      .value-grid { grid-template-columns: 1fr; }
+    }
+    @media (max-width: 450px) {
+      .kpi-grid { gap: 9px; }
+      .kpi { min-height: 119px; padding: 12px; }
+      .kpi-value { font-size: 23px; }
+      .kpi-top { font-size: 10px; }
+      .top-tools .ghost-button span { display: none; }
+      .top-tools .ghost-button { width: 38px; padding: 0; }
+      .card { padding: 14px; }
+      .record { gap: 8px; padding: 10px; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { scroll-behavior: auto !important; animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; }
+    }
+  </style>
+</head>
+<body>
+  <svg class="sr-only" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg">
+    <symbol id="i-grid" viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/></symbol>
+    <symbol id="i-box" viewBox="0 0 24 24"><path d="m4 7 8-4 8 4-8 4-8-4Z"/><path d="M4 7v10l8 4 8-4V7M12 11v10"/></symbol>
+    <symbol id="i-inbox" viewBox="0 0 24 24"><path d="M4 4h16l2 11v5H2v-5L4 4Z"/><path d="M2 15h6l2 3h4l2-3h6"/></symbol>
+    <symbol id="i-layers" viewBox="0 0 24 24"><path d="m12 3 9 5-9 5-9-5 9-5Z"/><path d="m3 12 9 5 9-5M3 16l9 5 9-5"/></symbol>
+    <symbol id="i-checklist" viewBox="0 0 24 24"><path d="M9 6h12M9 12h12M9 18h12"/><path d="m3 6 1 1 2-2m-3 7 1 1 2-2m-3 7 1 1 2-2"/></symbol>
+    <symbol id="i-lightbulb" viewBox="0 0 24 24"><path d="M9 18h6m-5 4h4m-2-20a7 7 0 0 0-4 12.75c.6.4 1 1.05 1 1.75h6c0-.7.4-1.35 1-1.75A7 7 0 0 0 12 2Z"/></symbol>
+    <symbol id="i-settings" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="m19.4 15 .1.1a1.7 1.7 0 0 1-2.4 2.4l-.1-.1a1.7 1.7 0 0 0-2.9 1.2v.2a1.7 1.7 0 0 1-3.4 0v-.2a1.7 1.7 0 0 0-2.9-1.2l-.1.1a1.7 1.7 0 0 1-2.4-2.4l.1-.1a1.7 1.7 0 0 0-1.2-2.9H4a1.7 1.7 0 0 1 0-3.4h.2a1.7 1.7 0 0 0 1.2-2.9l-.1-.1a1.7 1.7 0 0 1 2.4-2.4l.1.1a1.7 1.7 0 0 0 2.9-1.2V2a1.7 1.7 0 0 1 3.4 0v.2a1.7 1.7 0 0 0 2.9 1.2l.1-.1a1.7 1.7 0 0 1 2.4 2.4l-.1.1a1.7 1.7 0 0 0 1.2 2.9h.2a1.7 1.7 0 0 1 0 3.4h-.2a1.7 1.7 0 0 0-1.2 2.9Z"/></symbol>
+    <symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol>
+    <symbol id="i-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></symbol>
+    <symbol id="i-moon" viewBox="0 0 24 24"><path d="M20.5 14.5A8.5 8.5 0 0 1 9.5 3.5 8.5 8.5 0 1 0 20.5 14.5Z"/></symbol>
+    <symbol id="i-menu" viewBox="0 0 24 24"><path d="M4 6h16M4 12h16M4 18h16"/></symbol>
+    <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M7 17 17 7M7 7h10v10"/></symbol>
+    <symbol id="i-shield" viewBox="0 0 24 24"><path d="M12 22s8-4 8-11V5l-8-3-8 3v6c0 7 8 11 8 11Z"/><path d="m9 12 2 2 4-4"/></symbol>
+    <symbol id="i-sparkles" viewBox="0 0 24 24"><path d="m12 3 1.8 5.2L19 10l-5.2 1.8L12 17l-1.8-5.2L5 10l5.2-1.8L12 3Z"/><path d="m19 14 1 2.5 2.5 1-2.5 1L19 21l-1-2.5-2.5-1 2.5-1L19 14ZM5 2l.8 2.2L8 5l-2.2.8L5 8l-.8-2.2L2 5l2.2-.8L5 2Z"/></symbol>
+    <symbol id="i-cloud-off" viewBox="0 0 24 24"><path d="m2 2 20 20M5.5 5.5A7 7 0 0 1 19 9a5 5 0 0 1 1.2 9.85M5 10a5 5 0 0 0 .4 9.98H16"/></symbol>
+    <symbol id="i-download" viewBox="0 0 24 24"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4M7 10l5 5 5-5M12 15V3"/></symbol>
+    <symbol id="i-trash" viewBox="0 0 24 24"><path d="M3 6h18M8 6V4h8v2m3 0-1 14H6L5 6m4 4v6m6-6v6"/></symbol>
+    <symbol id="i-x" viewBox="0 0 24 24"><path d="m18 6-12 12M6 6l12 12"/></symbol>
+    <symbol id="i-file" viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8Z"/><path d="M14 2v6h6M8 13h8m-8 4h8"/></symbol>
+    <symbol id="i-calendar" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="17" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></symbol>
+    <symbol id="i-heart" viewBox="0 0 24 24"><path d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.7l-1.1-1.1a5.5 5.5 0 0 0-7.8 7.8l1.1 1.1L12 21l7.8-7.5 1.1-1.1a5.5 5.5 0 0 0-.1-7.8Z"/></symbol>
+  </svg>
+  <div class="shell">
+    <aside class="sidebar" id="sidebar" aria-label="القائمة الرئيسية">
+      <a class="brand" href="index.html" aria-label="NEXUS - إلى الموقع الرئيسي">
+        <span class="brand-mark"><svg class="icon"><use href="#i-layers"></use></svg></span>
+        <span><span class="brand-title">NEXUS</span><span class="brand-subtitle">مساحة تحكم صادقة</span></span>
+      </a>
+      <div class="nav-caption">مساحة العمل</div>
+      <nav class="side-nav" aria-label="أقسام لوحة التحكم">
+        <button class="nav-link" data-view="overview" aria-current="page"><svg class="icon"><use href="#i-grid"></use></svg><span>نظرة عامة</span></button>
+        <button class="nav-link" data-view="projects"><svg class="icon"><use href="#i-box"></use></svg><span>المشاريع والنماذج</span></button>
+        <button class="nav-link" data-view="requests"><svg class="icon"><use href="#i-inbox"></use></svg><span>الطلبات</span></button>
+        <button class="nav-link" data-view="services"><svg class="icon"><use href="#i-layers"></use></svg><span>الخدمات</span></button>
+        <button class="nav-link" data-view="tasks"><svg class="icon"><use href="#i-checklist"></use></svg><span>المهام والأفكار</span></button>
+        <button class="nav-link" data-view="settings"><svg class="icon"><use href="#i-settings"></use></svg><span>الإعدادات والبيانات</span></button>
+      </nav>
+      <div class="side-spacer"></div>
+      <a class="site-link" href="index.html"><svg class="icon"><use href="#i-arrow"></use></svg><span>العودة إلى موقع NEXUS</span></a>
+      <div class="operator-card">
+        <span class="operator-mark" aria-hidden="true"><svg class="icon"><use href="#i-shield"></use></svg></span>
+        <span><span class="operator-title">مساحة عمل NEXUS</span><span class="operator-subtitle">السجلات على هذا المتصفح فقط</span></span>
+      </div>
+    </aside>
+    <div class="overlay" id="sidebarOverlay" hidden></div>
+    <div class="main-shell">
+      <header class="topbar">
+        <button class="icon-button mobile-menu" id="menuToggle" aria-label="فتح القائمة" aria-expanded="false"><svg class="icon"><use href="#i-menu"></use></svg></button>
+        <div class="page-heading"><div class="breadcrumbs">NEXUS / مساحة العمل</div><h1 class="page-title" id="pageTitle">نظرة عامة</h1></div>
+        <div class="top-tools">
+          <label class="search-box">
+            <span class="sr-only">ابحث في السجلات الحالية</span>
+            <svg class="icon"><use href="#i-search"></use></svg>
+            <input class="search-input" id="searchInput" type="search" placeholder="ابحث في السجلات..." autocomplete="off">
+          </label>
+          <button class="icon-button" id="themeToggle" aria-label="تبديل السمة الفاتحة والداكنة" title="تبديل السمة"><svg class="icon"><use href="#i-moon"></use></svg></button>
+          <button class="primary-button" id="addRecordTop"><svg class="icon"><use href="#i-plus"></use></svg><span>إضافة سجل</span></button>
+        </div>
+      </header>
+      <main class="main-content">
+        <section class="view is-active" data-page="overview" aria-labelledby="overviewTitle">
+          <div class="hero">
+            <div>
+              <span class="eyebrow"><span class="pulse"></span>مساحة تأسيس · بلا بيانات تشغيلية مصطنعة</span>
+              <h2 id="overviewTitle">الوضوح هو بداية العمل الجيد.</h2>
+              <p>هذه اللوحة لا تعرض طلبات أو عملاء أو إيرادات مخترعة. سجّل هنا ما حدث فعلاً، وستبقى إدخالاتك على هذا المتصفح فقط.</p>
+            </div>
+            <div class="hero-actions">
+              <button class="primary-button" data-open-form><svg class="icon"><use href="#i-plus"></use></svg><span>أضف أول سجل حقيقي</span></button>
+              <button class="secondary-button" data-go="projects"><svg class="icon"><use href="#i-box"></use></svg><span>مساحة المشاريع</span></button>
+            </div>
+          </div>
+          <div class="truth-note" role="note">
+            <svg class="icon"><use href="#i-shield"></use></svg>
+            <div><strong>حالة الطلبات:</strong> <span id="requestTruthOverview">لا توجد طلبات حالياً — نحن في مرحلة التأسيس وبناء المشاريع والنماذج، ومستعدون لاستقبال أول طلب حقيقي.</span></div>
+          </div>
+          <div class="kpi-grid" aria-label="مؤشرات السجلات المحلية">
+            <article class="kpi"><div class="kpi-top"><span>المشاريع والنماذج المسجلة</span><span class="kpi-icon"><svg class="icon"><use href="#i-box"></use></svg></span></div><strong class="kpi-value" id="projectCount">0</strong><small class="kpi-caption">سجلات أضيفت يدوياً على هذا المتصفح</small></article>
+            <article class="kpi"><div class="kpi-top"><span>المهام المنجزة المسجلة</span><span class="kpi-icon"><svg class="icon"><use href="#i-checklist"></use></svg></span></div><strong class="kpi-value" id="taskCount">0</strong><small class="kpi-caption">لا يُحسب شيء قبل تسجيله يدوياً</small></article>
+            <article class="kpi"><div class="kpi-top"><span>الطلبات الحقيقية المسجلة</span><span class="kpi-icon"><svg class="icon"><use href="#i-inbox"></use></svg></span></div><strong class="kpi-value" id="requestCount">0</strong><small class="kpi-caption">لا توجد طلبات حالياً</small></article>
+            <article class="kpi"><div class="kpi-top"><span>الإيرادات</span><span class="kpi-icon"><svg class="icon"><use href="#i-file"></use></svg></span></div><strong class="kpi-value" style="font-size:18px">غير متاحة</strong><small class="kpi-caption">لا توجد سجلات مالية موثقة أو متصلة</small></article>
+          </div>
+          <div class="section-heading"><div><h2>مساحة العمل</h2><p>سجلات حقيقية تضيفها بنفسك فقط.</p></div><span class="tag local"><span class="pulse"></span>تخزين محلي</span></div>
+          <div class="overview-grid">
+            <section class="card">
+              <div class="card-heading"><div><h3>المشاريع والنماذج</h3><p>لن تظهر أي بطاقة حتى تضيف سجلاً حقيقياً.</p></div><button class="ghost-button" data-go="projects">عرض المساحة <svg class="icon"><use href="#i-arrow"></use></svg></button></div>
+              <div id="overviewProjects"></div>
+            </section>
+            <section class="card">
+              <div class="card-heading"><div><h3>جاهزية الاستقبال</h3><p>الحالة المعلنة لمساحة العمل.</p></div><span class="tag">مرحلة التأسيس</span></div>
+              <div class="readiness">
+                <div class="readiness-row"><svg class="icon"><use href="#i-inbox"></use></svg><span class="readiness-copy"><strong id="requestReadinessTitle">استقبال أول طلب حقيقي</strong><small id="requestReadinessDescription">جاهزون لاستقبال الاستفسارات عبر الموقع</small></span><span class="tag local" id="requestReadinessStatus">مستعد</span></div>
+                <div class="readiness-row"><svg class="icon"><use href="#i-cloud-off"></use></svg><span class="readiness-copy"><strong>قاعدة بيانات ومزامنة</strong><small>غير متصلتين بهذه اللوحة</small></span><span class="tag">غير مهيأ</span></div>
+                <div class="readiness-row"><svg class="icon"><use href="#i-file"></use></svg><span class="readiness-copy"><strong>السجلات اليدوية</strong><small>تُحفظ في مساحة المتصفح الحالي</small></span><span class="tag local" id="storageStatus">جارٍ الفحص</span></div>
+              </div>
+            </section>
+          </div>
+          <div class="value-grid">
+            <article class="card value-card"><span class="value-mark"><svg class="icon"><use href="#i-shield"></use></svg></span><div><h3>الصدق والشفافية</h3><p>لا أرقام أو عملاء أو إنجازات تُعرض ما لم تُسجّل من مصدر حقيقي. المعلومة غير المتاحة تبقى غير متاحة.</p></div></article>
+            <article class="card value-card"><span class="value-mark"><svg class="icon"><use href="#i-sparkles"></use></svg></span><div><h3>الإبداع وجودة التنفيذ</h3><p>نهتم بنظافة الواجهة، والتجاوب مع الشاشات، وسرعة الاستجابة، والعناية بالتفاصيل في كل عمل فعلي.</p></div></article>
+          </div>
+          <div class="status-line" aria-label="حالة النظام">
+            <span class="status-item"><span class="status-dot"></span>البيانات في هذا المتصفح فقط</span>
+            <span class="status-item"><span class="status-dot"></span>لا يوجد اتصال بقاعدة بيانات</span>
+            <span class="status-item"><span class="status-dot"></span>لا توجد مزامنة بين الأجهزة</span>
+          </div>
+        </section>
+        <section class="view" data-page="projects" aria-labelledby="projectsTitle">
+          <div class="section-heading"><div><h1 id="projectsTitle">المشاريع والنماذج</h1><p>أضف المشاريع الحقيقية أو النماذج التي تعمل عليها بنفسك.</p></div><button class="primary-button" data-open-form data-type="project"><svg class="icon"><use href="#i-plus"></use></svg><span>إضافة مشروع</span></button></div>
+          <div class="card" id="projectList"></div>
+        </section>
+        <section class="view" data-page="requests" aria-labelledby="requestsTitle">
+          <div class="section-heading"><div><h1 id="requestsTitle">الطلبات</h1><p>لا تظهر هنا إلا الطلبات التي تسجلها يدوياً بعد ورودها فعلاً.</p></div><button class="primary-button" data-open-form data-type="request"><svg class="icon"><use href="#i-plus"></use></svg><span>تسجيل طلب حقيقي</span></button></div>
+          <div class="truth-note" role="note"><svg class="icon"><use href="#i-inbox"></use></svg><div><strong>الحالة الحالية:</strong> <span id="requestTruthPage">لا توجد طلبات حالياً — نحن في مرحلة التأسيس وبناء المشاريع والنماذج، ومستعدون لاستقبال أول طلب حقيقي.</span></div></div>
+          <div class="card empty-page" id="requestList"></div>
+        </section>
+        <section class="view" data-page="services" aria-labelledby="servicesTitle">
+          <div class="section-heading"><div><h1 id="servicesTitle">الخدمات</h1><p>أضف الخدمات بعد تحديدها فعلياً؛ لا تُعرض أسعار أو توافر افتراضي.</p></div><button class="primary-button" data-open-form data-type="service"><svg class="icon"><use href="#i-plus"></use></svg><span>إضافة خدمة</span></button></div>
+          <div class="card" id="serviceList"></div>
+        </section>
+        <section class="view" data-page="tasks" aria-labelledby="tasksTitle">
+          <div class="section-heading"><div><h1 id="tasksTitle">المهام والأفكار</h1><p>افصل بين الفكرة والمهمة التي بدأت فعلاً.</p></div><button class="primary-button" data-open-form><svg class="icon"><use href="#i-plus"></use></svg><span>إضافة مهمة أو فكرة</span></button></div>
+          <div class="panel-grid">
+            <section class="card"><div class="card-heading"><div><h3>المهام</h3><p>تُحسب المهام المنجزة من سجلاتك الفعلية فقط.</p></div></div><div id="taskList"></div></section>
+            <section class="card"><div class="card-heading"><div><h3>أفكار قادمة</h3><p>أفكار مسجلة، وليست ميزات منفذة.</p></div><span class="tag planned">مخطط / فكرة</span></div><div id="ideaList"></div></section>
+          </div>
+        </section>
+        <section class="view" data-page="settings" aria-labelledby="settingsTitle">
+          <div class="section-heading"><div><h1 id="settingsTitle">الإعدادات والبيانات</h1><p>وضوح كامل حول مكان حفظ المعلومات وحدود هذا النموذج.</p></div></div>
+          <div class="panel-grid">
+            <section class="card">
+              <div class="card-heading"><div><h3>حالة التخزين</h3><p>هذه الواجهة ثابتة ولا تتصل بخادم بيانات.</p></div><span class="tag local" id="settingsStorageStatus">جارٍ الفحص</span></div>
+              <div class="info-list">
+                <div class="info-row"><span>مكان الحفظ</span><strong>localStorage في هذا المتصفح</strong></div>
+                <div class="info-row"><span>مزامنة مع أجهزة أخرى</span><strong>غير متاحة</strong></div>
+                <div class="info-row"><span>حسابات وصلاحيات دخول</span><strong>غير مهيأة</strong></div>
+                <div class="info-row"><span>بيانات مالية أو دفع</span><strong>غير متصلة</strong></div>
+                <div class="info-row"><span>عدد السجلات المحلية</span><strong id="totalRecordCount">0</strong></div>
+              </div>
+              <div class="truth-note"><svg class="icon"><use href="#i-shield"></use></svg><div>لا تُدخل كلمات مرور أو بيانات دفع أو معلومات شخصية حساسة. هذه اللوحة عامة ولا توفر تسجيل دخول أو تخزيناً آمناً مشتركاً.</div></div>
+            </section>
+            <section class="card">
+              <div class="card-heading"><div><h3>إدارة السجلات</h3><p>يمكنك تنزيل نسخة أو حذف السجلات من هذا المتصفح.</p></div></div>
+              <div class="readiness">
+                <button class="secondary-button" id="exportRecords"><svg class="icon"><use href="#i-download"></use></svg><span>تصدير السجلات بصيغة JSON</span></button>
+                <button class="secondary-button" id="clearRecords"><svg class="icon"><use href="#i-trash"></use></svg><span>حذف جميع السجلات المحلية</span></button>
+              </div>
+            </section>
+          </div>
+        </section>
+        <p class="footer-note">NEXUS — Discover · Learn · Enjoy · مساحة عرض عامة بسجلات محلية غير متزامنة.</p>
+      </main>
+    </div>
+  </div>
+  <div class="modal-backdrop" id="formBackdrop" hidden>
+    <section class="modal" role="dialog" aria-modal="true" aria-labelledby="formTitle">
+      <div class="modal-header"><div><h2 id="formTitle">إضافة سجل حقيقي</h2><p>لا تحفظ اللوحة شيئاً حتى تضيفه بنفسك.</p></div><button class="icon-button" type="button" data-close-form aria-label="إغلاق"><svg class="icon"><use href="#i-x"></use></svg></button></div>
+      <form class="form" id="recordForm">
+        <div class="field-group"><label for="recordType">نوع السجل</label><select id="recordType" required>
+          <option value="project">مشروع / نموذج</option><option value="request">طلب حقيقي وارد</option><option value="service">خدمة محددة</option><option value="task">مهمة</option><option value="idea">فكرة قادمة</option>
+        </select></div>
+        <div class="field-group"><label for="recordTitle">العنوان</label><input id="recordTitle" maxlength="100" required placeholder="اكتب عنواناً واضحاً"></div>
+        <div class="field-group"><label for="recordStatus">الحالة الفعلية</label><select id="recordStatus" required></select></div>
+        <div class="field-group"><label for="recordDescription">تفاصيل (اختياري)</label><textarea id="recordDescription" maxlength="1000" placeholder="أضف وصفاً غير حساس يساعدك على تذكر التفاصيل"></textarea><small class="form-hint">لا تكتب معلومات شخصية أو مالية؛ هذا التخزين محلي وغير محمي بحساب.</small></div>
+        <p class="form-error" id="formError" role="alert" hidden></p>
+        <div class="form-actions"><button class="primary-button" type="submit"><svg class="icon"><use href="#i-plus"></use></svg><span>حفظ على هذا المتصفح</span></button><button class="secondary-button" type="button" data-close-form>إلغاء</button></div>
+      </form>
+    </section>
+  </div>
+  <div class="toast" aria-live="polite" aria-atomic="true"><div class="toast-message" id="toastMessage" hidden></div></div>
+  <script>
+    (() => {
+      "use strict";
+      const STORAGE_KEY = "nexus.dashboard.honest.records.v1";
+      const titles = {
+        overview: "نظرة عامة",
+        projects: "المشاريع والنماذج",
+        requests: "الطلبات",
+        services: "الخدمات",
+        tasks: "المهام والأفكار",
+        settings: "الإعدادات والبيانات"
+      };
+      const typeLabels = { project: "مشروع / نموذج", request: "طلب حقيقي", service: "خدمة", task: "مهمة", idea: "فكرة قادمة" };
+      const typeIcons = { project: "i-box", request: "i-inbox", service: "i-layers", task: "i-checklist", idea: "i-lightbulb" };
+      const statusOptions = {
+        project: [["self", "تطوير ذاتي"], ["prototype", "نموذج أولي"], ["active", "قيد التطوير"], ["planned", "مخطط"], ["completed", "مكتمل"], ["on-hold", "متوقف مؤقتاً"]],
+        request: [["received", "وصل فعلياً"], ["reviewing", "قيد المراجعة"], ["replied", "تم الرد"], ["accepted", "مقبول"], ["delivered", "تم التسليم"], ["closed", "مغلق"]],
+        service: [["ready", "متاح فعلياً"], ["planned", "قيد الإعداد"], ["paused", "غير متاح حالياً"]],
+        task: [["todo", "لم تبدأ"], ["in-progress", "قيد التنفيذ"], ["completed", "منجزة"]],
+        idea: [["concept", "فكرة"], ["planned", "مخطط لها"], ["in-progress", "قيد التطوير"], ["completed", "منفذة"]]
+      };
+      const statusLabels = Object.fromEntries(Object.values(statusOptions).flat().map(([key, label]) => [key, label]));
+      const statusClasses = { completed: "local", ready: "local", delivered: "local", replied: "local", active: "local", self: "local", "in-progress": "planned", planned: "planned", concept: "planned", prototype: "planned", reviewing: "", received: "", accepted: "local", closed: "", paused: "", "on-hold": "", todo: "" };
+      const $ = (selector, root = document) => root.querySelector(selector);
+      const $$ = (selector, root = document) => [...root.querySelectorAll(selector)];
+      const icon = (id) => {
+        const svg = document.createElementNS("http://www.w3.org/2000/svg", "svg");
+        svg.setAttribute("class", "icon");
+        const use = document.createElementNS("http://www.w3.org/2000/svg", "use");
+        use.setAttribute("href", `#${id}`);
+        svg.append(use);
+        return svg;
+      };
+      let records = [];
+      let storageReady = true;
+      let toastTimer;
+      const toast = (message) => {
+        const box = $("#toastMessage");
+        box.textContent = message;
+        box.hidden = false;
+        clearTimeout(toastTimer);
+        toastTimer = setTimeout(() => { box.hidden = true; }, 2800);
+      };
+      const setStorageStatus = (message, failed = false) => {
+        for (const id of ["storageStatus", "settingsStorageStatus"]) {
+          const element = document.getElementById(id);
+          element.textContent = message;
+          element.classList.toggle("planned", failed);
+        }
+      };
+      const validateRecords = (value) => Array.isArray(value) && value.every((record) =>
+        record && typeof record === "object" &&
+        typeof record.id === "string" && typeof record.title === "string" &&
+        typeof record.type === "string" && Object.prototype.hasOwnProperty.call(typeLabels, record.type) &&
+        typeof record.status === "string" && statusOptions[record.type].some(([status]) => status === record.status) &&
+        typeof record.createdAt === "string" &&
+        (record.description === undefined || typeof record.description === "string")
+      );
+      const readRecords = () => {
+        try {
+          const raw = localStorage.getItem(STORAGE_KEY);
+          if (raw === null) return [];
+          const value = JSON.parse(raw);
+          if (!validateRecords(value)) throw new Error("Saved records have an unsupported format.");
+          return value;
+        } catch (error) {
+          storageReady = false;
+          console.error("Could not read NEXUS local records.", error);
+          setStorageStatus("تعذر قراءة التخزين", true);
+          toast("تعذر قراءة السجلات المحلية؛ لم يتم تعديلها.");
+          return [];
+        }
+      };
+      const writeRecords = (next) => {
+        try {
+          localStorage.setItem(STORAGE_KEY, JSON.stringify(next));
+          records = next;
+          storageReady = true;
+          setStorageStatus("متاح محلياً");
+          render();
+          return true;
+        } catch (error) {
+          console.error("Could not save NEXUS local records.", error);
+          setStorageStatus("تعذر الحفظ", true);
+          toast("لم يتم حفظ السجل. تحقق من إعدادات التخزين في المتصفح.");
+          return false;
+        }
+      };
+      const makeEmpty = (title, description, symbol, actionText, actionType) => {
+        const wrap = document.createElement("div");
+        wrap.className = "empty-state";
+        const visual = document.createElement("span");
+        visual.className = "empty-visual";
+        visual.append(icon(symbol));
+        const heading = document.createElement("h3");
+        heading.textContent = title;
+        const detail = document.createElement("p");
+        detail.textContent = description;
+        wrap.append(visual, heading, detail);
+        if (actionText) {
+          const button = document.createElement("button");
+          button.className = "secondary-button";
+          button.type = "button";
+          button.textContent = actionText;
+          button.dataset.openForm = "";
+          if (actionType) button.dataset.type = actionType;
+          wrap.append(button);
+        }
+        return wrap;
+      };
+      const formatDate = (date) => {
+        const parsed = new Date(date);
+        return Number.isNaN(parsed.getTime()) ? "تاريخ غير متاح" : new Intl.DateTimeFormat("ar-DZ", { dateStyle: "medium" }).format(parsed);
+      };
+      const makeRecord = (record) => {
+        const article = document.createElement("article");
+        article.className = "record";
+        const mark = document.createElement("span");
+        mark.className = "record-icon";
+        mark.append(icon(typeIcons[record.type]));
+        const body = document.createElement("div");
+        body.className = "record-body";
+        const title = document.createElement("h3");
+        title.className = "record-title";
+        title.textContent = record.title;
+        body.append(title);
+        if (record.description) {
+          const desc = document.createElement("p");
+          desc.className = "record-description";
+          desc.textContent = record.description;
+          body.append(desc);
+        }
+        const meta = document.createElement("div");
+        meta.className = "record-meta";
+        for (const value of [typeLabels[record.type], statusLabels[record.status] || "حالة غير محددة", formatDate(record.createdAt)]) {
+          const tag = document.createElement("span");
+          tag.className = `tag ${value === statusLabels[record.status] ? (statusClasses[record.status] || "") : ""}`.trim();
+          tag.textContent = value;
+          meta.append(tag);
+        }
+        body.append(meta);
+        const actions = document.createElement("div");
+        actions.className = "record-actions";
+        const del = document.createElement("button");
+        del.type = "button";
+        del.className = "delete-button";
+        del.setAttribute("aria-label", `حذف السجل: ${record.title}`);
+        del.title = "حذف هذا السجل من هذا المتصفح";
+        del.append(icon("i-trash"));
+        del.addEventListener("click", () => {
+          if (!confirm("هل تريد حذف هذا السجل من هذا المتصفح؟")) return;
+          writeRecords(records.filter((item) => item.id !== record.id));
+          toast("تم حذف السجل المحلي.");
+        });
+        actions.append(del);
+        article.append(mark, body, actions);
+        return article;
+      };
+      const showRecords = (containerId, items, emptyTitle, emptyText, symbol, actionText, actionType) => {
+        const container = document.getElementById(containerId);
+        container.replaceChildren();
+        if (!storageReady) {
+          container.append(makeEmpty("تعذر قراءة السجلات", "تعذر الوصول إلى التخزين المحلي؛ لم تُعرض أرقام على أنها صفر ولم يتم استبدال البيانات.", "i-cloud-off", "", ""));
+          return;
+        }
+        const query = $("#searchInput").value.trim().toLocaleLowerCase("ar");
+        const filtered = items.filter((record) => !query || `${record.title} ${record.description || ""} ${typeLabels[record.type]} ${statusLabels[record.status]}`.toLocaleLowerCase("ar").includes(query));
+        if (!filtered.length) {
+          const empty = makeEmpty(query ? "لا توجد نتائج مطابقة" : emptyTitle, query ? "جرّب عبارة بحث أخرى أو امسح البحث." : emptyText, symbol, query ? "" : actionText, actionType);
+          container.append(empty);
+          return;
+        }
+        const list = document.createElement("div");
+        list.className = "record-list";
+        filtered.forEach((record) => list.append(makeRecord(record)));
+        container.append(list);
+      };
+      const render = () => {
+        if (!storageReady) {
+          $("#projectCount").textContent = "—";
+          $("#taskCount").textContent = "—";
+          $("#requestCount").textContent = "—";
+          $("#totalRecordCount").textContent = "—";
+          $("#requestTruthOverview").textContent = "تعذر قراءة السجلات المحلية؛ لا يمكن تأكيد حالة الطلبات.";
+          $("#requestTruthPage").textContent = "تعذر قراءة السجلات المحلية؛ لا يمكن تأكيد حالة الطلبات.";
+          $("#requestReadinessTitle").textContent = "حالة الطلبات غير متاحة";
+          $("#requestReadinessDescription").textContent = "تعذر التحقق من السجلات المحلية.";
+          $("#requestReadinessStatus").textContent = "غير متاح";
+        }
+        if (!storageReady) {
+          ["overviewProjects", "projectList", "requestList", "serviceList", "taskList", "ideaList"].forEach((id) => {
+            showRecords(id, [], "", "", "i-cloud-off", "", "");
+          });
+          return;
+        }
+        const projects = records.filter((item) => item.type === "project");
+        const tasks = records.filter((item) => item.type === "task");
+        const requests = records.filter((item) => item.type === "request");
+        const requestTruth = requests.length
+          ? `تم تسجيل ${requests.length} من الطلبات يدوياً على هذا المتصفح؛ هذه البيانات غير متصلة بالخادم.`
+          : "لا توجد طلبات حالياً — نحن في مرحلة التأسيس وبناء المشاريع والنماذج، ومستعدون لاستقبال أول طلب حقيقي.";
+        $("#requestTruthOverview").textContent = requestTruth;
+        $("#requestTruthPage").textContent = requestTruth;
+        $("#requestReadinessTitle").textContent = requests.length ? "طلبات مسجلة محلياً" : "استقبال أول طلب حقيقي";
+        $("#requestReadinessDescription").textContent = requests.length
+          ? "السجلات يدوية على هذا المتصفح فقط، وليست واردة من خادم."
+          : "جاهزون لاستقبال الاستفسارات عبر الموقع";
+        $("#requestReadinessStatus").textContent = requests.length ? "سجلات محلية" : "مستعد";
+        $("#projectCount").textContent = String(projects.length);
+        $("#taskCount").textContent = String(tasks.filter((item) => item.status === "completed").length);
+        $("#requestCount").textContent = String(requests.length);
+        $("#totalRecordCount").textContent = String(records.length);
+        showRecords("overviewProjects", projects.slice(0, 3), "لا توجد مشاريع مسجلة بعد", "مساحة المشاريع جاهزة. أضف مشروعاً حقيقياً أو نموذجاً بدأت العمل عليه.", "i-box", "إضافة أول مشروع", "project");
+        showRecords("projectList", projects, "لا توجد مشاريع مضافة", "أضف مشروعك الحقيقي الأول لتبدأ تنظيم مساحة العمل.", "i-box", "إنشاء أول مشروع", "project");
+        showRecords("requestList", requests, "لا توجد طلبات حالياً", "ستظهر هنا الطلبات الحقيقية التي تسجلها بعد ورودها. لا تُعرض أي عينة أو سجل افتراضي.", "i-inbox", "تسجيل طلب حقيقي", "request");
+        showRecords("serviceList", records.filter((item) => item.type === "service"), "لا توجد خدمات مسجلة", "أضف الخدمات التي حددتها فعلياً، ولا تعرض خدمة أو سعراً قبل تأكيده.", "i-layers", "إضافة خدمة", "service");
+        showRecords("taskList", tasks, "لا توجد مهام مسجلة", "أضف مهمة فعلية عند بدء العمل عليها.", "i-checklist", "إضافة مهمة", "task");
+        showRecords("ideaList", records.filter((item) => item.type === "idea"), "لا توجد أفكار مسجلة", "أضف فكرة قادمة عند رغبتك؛ وستبقى موسومة كفكرة حتى تبدأ تنفيذها.", "i-lightbulb", "إضافة فكرة", "idea");
+      };
+      const openForm = (type) => {
+        if (!storageReady) {
+          toast("تعذر استخدام التخزين المحلي. لم يتم فتح نموذج الحفظ.");
+          return;
+        }
+        const selected = type && typeLabels[type] ? type : "project";
+        $("#recordType").value = selected;
+        updateStatusOptions();
+        $("#recordTitle").value = "";
+        $("#recordDescription").value = "";
+        $("#formError").hidden = true;
+        $("#formBackdrop").hidden = false;
+        $("#recordTitle").focus();
+      };
+      const closeForm = () => { $("#formBackdrop").hidden = true; };
+      const updateStatusOptions = () => {
+        const type = $("#recordType").value;
+        const select = $("#recordStatus");
+        select.replaceChildren();
+        for (const [value, label] of statusOptions[type]) {
+          const option = document.createElement("option");
+          option.value = value;
+          option.textContent = label;
+          select.append(option);
+        }
+      };
+      const switchView = (name) => {
+        if (!titles[name]) return;
+        $$(".view").forEach((view) => view.classList.toggle("is-active", view.dataset.page === name));
+        $$(".nav-link").forEach((button) => {
+          if (button.dataset.view === name) button.setAttribute("aria-current", "page");
+          else button.removeAttribute("aria-current");
+        });
+        $("#pageTitle").textContent = titles[name];
+        $("#searchInput").value = "";
+        render();
+        closeSidebar();
+        window.scrollTo({ top: 0, behavior: "smooth" });
+      };
+      const closeSidebar = () => {
+        $("#sidebar").classList.remove("is-open");
+        $("#sidebarOverlay").hidden = true;
+        $("#menuToggle").setAttribute("aria-expanded", "false");
+      };
+      const activeView = () => $(".view.is-active")?.dataset.page || "overview";
+      const downloadRecords = () => {
+        try {
+          const blob = new Blob([JSON.stringify({ exportedAt: new Date().toISOString(), scope: "This browser only; not server-synced", records }, null, 2)], { type: "application/json" });
+          const url = URL.createObjectURL(blob);
+          const link = document.createElement("a");
+          link.href = url;
+          link.download = `nexus-local-records-${new Date().toISOString().slice(0, 10)}.json`;
+          link.click();
+          URL.revokeObjectURL(url);
+          toast("تم تجهيز نسخة JSON من السجلات المحلية.");
+        } catch (error) {
+          console.error("Could not export NEXUS local records.", error);
+          toast("تعذر تصدير السجلات.");
+        }
+      };
+      records = readRecords();
+      if (storageReady) setStorageStatus("متاح محلياً");
+      updateStatusOptions();
+      render();
+      $$(".nav-link").forEach((button) => button.addEventListener("click", () => switchView(button.dataset.view)));
+      $$("[data-go]").forEach((button) => button.addEventListener("click", () => switchView(button.dataset.go)));
+      $("#addRecordTop").addEventListener("click", () => openForm("project"));
+      document.addEventListener("click", (event) => {
+        const trigger = event.target.closest("[data-open-form]");
+        if (trigger) openForm(trigger.dataset.type);
+      });
+      $$("[data-close-form]").forEach((button) => button.addEventListener("click", closeForm));
+      $("#recordType").addEventListener("change", updateStatusOptions);
+      $("#recordForm").addEventListener("submit", (event) => {
+        event.preventDefault();
+        if (!storageReady) return;
+        const type = $("#recordType").value;
+        const title = $("#recordTitle").value.trim();
+        const status = $("#recordStatus").value;
+        const description = $("#recordDescription").value.trim();
+        if (!title || !statusOptions[type]?.some(([key]) => key === status)) {
+          $("#formError").textContent = "أدخل عنواناً صالحاً واختر حالة مناسبة لنوع السجل.";
+          $("#formError").hidden = false;
+          return;
+        }
+        const id = window.crypto && typeof window.crypto.randomUUID === "function" ? window.crypto.randomUUID() : `${Date.now()}-${Math.random().toString(16).slice(2)}`;
+        const next = [{ id, type, title, status, description, createdAt: new Date().toISOString() }, ...records];
+        if (writeRecords(next)) {
+          closeForm();
+          toast("حُفظ السجل على هذا المتصفح فقط.");
+        }
+      });
+      $("#searchInput").addEventListener("input", render);
+      $("#themeToggle").addEventListener("click", () => {
+        const isLight = document.documentElement.dataset.theme !== "light";
+        document.documentElement.dataset.theme = isLight ? "light" : "dark";
+        $("#themeToggle").setAttribute("aria-label", isLight ? "تفعيل السمة الداكنة" : "تفعيل السمة الفاتحة");
+      });
+      $("#menuToggle").addEventListener("click", () => {
+        const open = !$("#sidebar").classList.contains("is-open");
+        $("#sidebar").classList.toggle("is-open", open);
+        $("#sidebarOverlay").hidden = !open;
+        $("#menuToggle").setAttribute("aria-expanded", String(open));
+      });
+      $("#sidebarOverlay").addEventListener("click", closeSidebar);
+      $("#formBackdrop").addEventListener("click", (event) => { if (event.target === $("#formBackdrop")) closeForm(); });
+      document.addEventListener("keydown", (event) => {
+        if (event.key === "Escape") {
+          closeForm();
+          closeSidebar();
+        }
+      });
+      $("#exportRecords").addEventListener("click", downloadRecords);
+      $("#clearRecords").addEventListener("click", () => {
+        if (!records.length) { toast("لا توجد سجلات محلية لحذفها."); return; }
+        if (!confirm("سيؤدي هذا إلى حذف جميع سجلات NEXUS من هذا المتصفح فقط. هل تريد المتابعة؟")) return;
+        if (writeRecords([])) toast("تم حذف السجلات المحلية من هذا المتصفح.");
+      });
+    })();
+  </script>
+</body>
+</html>
