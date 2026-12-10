@@ -72,20 +72,22 @@
     <title>NEXUS | مشاريع رقمية وتطوير ويب في الجزائر</title>
 
     <link rel="stylesheet" href="tailwind.min.css">
+    <link rel="stylesheet" href="nexus-ui.css">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+    <script src="nexus-ui.js" defer></script>
 
     <style>
         :root {
             color-scheme: dark;
-            --ink: #090d16;
-            --panel: rgba(15, 23, 42, .68);
-            --line: rgba(56, 189, 248, .2);
-            --muted: #9aa8bd;
-            --cyan: #06bff2;
-            --indigo: #7257f5;
+            --ink: var(--nexus-ink);
+            --panel: var(--nexus-panel);
+            --line: var(--nexus-line);
+            --muted: var(--nexus-muted);
+            --cyan: var(--nexus-cyan);
+            --indigo: var(--nexus-indigo);
         }
 
         * { box-sizing: border-box; }
@@ -116,7 +118,7 @@
         a { color: inherit; text-decoration: none; }
         button, input, select, textarea { font: inherit; }
         button, a { -webkit-tap-highlight-color: transparent; }
-        a:focus-visible, button:focus-visible, input:focus-visible, select:focus-visible, textarea:focus-visible {
+        a:focus-visible, button:focus-visible, summary:focus-visible, input:focus-visible, select:focus-visible, textarea:focus-visible {
             outline: 3px solid rgba(103, 232, 249, .85);
             outline-offset: 3px;
         }
@@ -354,7 +356,7 @@
                     <span class="block font-mono text-[.55rem] tracking-[.12em] text-cyan-100/55">Discover . Learn . Enjoy</span>
                 </span>
             </a>
-            <div class="hidden items-center gap-4 text-sm text-slate-300 lg:flex">
+            <div class="nexus-desktop-nav gap-4 text-sm text-slate-300">
                 <a class="transition hover:text-cyan-200" href="#home">الرئيسية</a>
                 <a class="transition hover:text-cyan-200" href="#pillars">خدماتنا الأساسية</a>
                 <a class="transition hover:text-cyan-200" href="#website-service">إنشاء موقع</a>
@@ -367,11 +369,16 @@
             <a href="#contact" class="btn-primary hidden rounded-xl px-4 py-2.5 text-sm font-bold sm:inline-flex">
                 اطلب مشروعك <i class="fa-solid fa-arrow-left text-xs"></i>
             </a>
-            <button id="menuToggle" class="grid h-10 w-10 place-items-center rounded-xl border border-white/10 text-slate-200 lg:hidden" aria-label="فتح القائمة" aria-expanded="false" aria-controls="mobileMenu">
-                <i class="fa-solid fa-bars"></i>
-            </button>
+            <div class="flex items-center gap-2">
+                <button id="siteSearchOpen" class="nexus-search-trigger" type="button" aria-label="البحث في الموقع" aria-haspopup="dialog" aria-controls="siteSearchDialog">
+                    <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.8" cy="10.8" r="6.8"></circle><path d="m16 16 5 5"></path></svg>
+                </button>
+                <button id="menuToggle" class="nexus-menu-toggle grid h-10 w-10 place-items-center rounded-xl border border-white/10 text-slate-200" aria-label="فتح القائمة" aria-expanded="false" aria-controls="mobileMenu">
+                    <i class="fa-solid fa-bars"></i>
+                </button>
+            </div>
         </nav>
-        <div id="mobileMenu" class="hidden border-t border-white/5 bg-[#090d16]/95 px-5 py-4 lg:hidden">
+        <div id="mobileMenu" class="nexus-mobile-menu hidden border-t border-white/5 bg-[#090d16]/95 px-5 py-4">
             <div class="mx-auto flex max-w-7xl flex-col gap-1 text-sm text-slate-300">
                 <a class="rounded-lg px-3 py-3 hover:bg-white/5" href="#home">الرئيسية</a>
                 <a class="rounded-lg px-3 py-3 hover:bg-white/5" href="#pillars">خدماتنا الأساسية</a>
@@ -380,6 +387,7 @@
                 <a class="rounded-lg px-3 py-3 hover:bg-white/5" href="#web-apps">تطبيقات الويب</a>
                 <a class="rounded-lg px-3 py-3 hover:bg-white/5" href="#innovation">الابتكار</a>
                 <a class="rounded-lg px-3 py-3 hover:bg-white/5" href="#estimator">حاسبة المشاريع</a>
+                <a class="rounded-lg px-3 py-3 hover:bg-white/5" href="#faq">الأسئلة الشائعة</a>
                 <a class="rounded-lg px-3 py-3 hover:bg-white/5" href="#contact">تواصل معنا</a>
                 <a href="#contact" class="btn-primary mt-3 justify-center rounded-xl px-4 py-3 font-bold">
                     اطلب مشروعك <i class="fa-solid fa-arrow-left text-xs"></i>
@@ -387,6 +395,7 @@
             </div>
         </div>
     </header>
+    <div class="nexus-scroll-progress" data-scroll-progress role="progressbar" aria-label="تقدم التمرير" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><span></span></div>
 
     <main>
         <section id="home" class="hero-backdrop relative flex min-h-screen items-center px-5 pb-16 pt-32 lg:px-8 lg:pt-28">
@@ -512,7 +521,7 @@
                     <div class="relative grid items-center gap-10 lg:grid-cols-[1.1fr_.9fr]">
                         <div>
                             <div class="flex flex-wrap items-center gap-3">
-                                <span class="rounded-full border border-cyan-300/20 bg-cyan-300/10 px-3 py-1.5 text-xs font-bold text-cyan-200">معاينة NEXUS Life</span>
+                                <span class="nexus-prototype-badge">معاينة تفاعلية · نموذج تجريبي</span>
                                 <span class="font-mono text-xs tracking-[.2em] text-slate-500">NEXUS / LIFE</span>
                             </div>
                             <h3 class="mt-5 text-4xl font-black text-white sm:text-5xl">NEXUS <span class="gradient-text">Life</span></h3>
@@ -588,7 +597,7 @@
                                 <p class="font-mono text-[.65rem] tracking-[.16em] text-cyan-200">NEXUS / WEB LAB</p>
                                 <p class="mt-1 text-sm font-bold text-white">معاينة توضيحية لواجهة تطبيق ويب</p>
                             </div>
-                            <span class="rounded-full border border-emerald-300/20 bg-emerald-300/10 px-3 py-1 text-xs text-emerald-200">نموذج توضيحي</span>
+                            <span class="nexus-prototype-badge">نموذج توضيحي</span>
                         </div>
                         <div class="mt-5 grid gap-3 sm:grid-cols-[.75fr_1.25fr]">
                             <div class="space-y-3">
@@ -692,6 +701,57 @@
             </div>
         </section>
 
+        <section id="faq" class="section-space">
+            <div class="mx-auto max-w-4xl px-5 lg:px-8">
+                <div class="reveal mx-auto mb-10 max-w-2xl text-center">
+                    <span class="eyebrow">إجابات واضحة قبل أن تبدأ</span>
+                    <h2 class="section-title mt-5 text-3xl font-black text-white sm:text-5xl">الأسئلة <span class="gradient-text">الشائعة</span></h2>
+                    <p class="mt-4 leading-8 text-slate-400">معلومات مختصرة عن خدمات NEXUS، النماذج التجريبية، وطلب مشروع جديد.</p>
+                </div>
+                <div class="space-y-3">
+                    <details class="glass reveal rounded-2xl p-5 sm:p-6">
+                        <summary class="cursor-pointer font-bold text-white">
+                            ما الخدمات التي تقدمها NEXUS؟
+                        </summary>
+                        <p class="mt-4 leading-8 text-slate-400">نقدّم خدمات تطوير المواقع وتطبيقات الويب، ونعمل أيضًا على استكشاف أفكار وتجارب رقمية في مجالات أخرى. أرسل تفاصيل فكرتك لنناقش نطاقها وما إذا كانت مناسبة لخدماتنا.</p>
+                    </details>
+                    <details class="glass reveal rounded-2xl p-5 sm:p-6">
+                        <summary class="cursor-pointer font-bold text-white">
+                            هل المدة الظاهرة في حاسبة المشاريع نهائية؟
+                        </summary>
+                        <p class="mt-4 leading-8 text-slate-400">لا، إنها مدة أولية للتقدير فقط. قد تتغير بحسب تفاصيل المشروع وتوفر المحتوى والميزات المطلوبة؛ نراجع النطاق معك قبل تحديد جدول التنفيذ.</p>
+                    </details>
+                    <details class="glass reveal rounded-2xl p-5 sm:p-6">
+                        <summary class="cursor-pointer font-bold text-white">
+                            كيف يتم تحديد تكلفة المشروع؟
+                        </summary>
+                        <p class="mt-4 leading-8 text-slate-400">لا تعرض الحاسبة سعرًا نهائيًا. نحدد التكلفة بعد فهم فكرة المشروع ونطاق العمل والميزات المطلوبة، ثم نناقشها معك قبل البدء.</p>
+                    </details>
+                    <details class="glass reveal rounded-2xl p-5 sm:p-6">
+                        <summary class="cursor-pointer font-bold text-white">
+                            هل NEXUS Life متاح للتنزيل؟
+                        </summary>
+                        <p class="mt-4 leading-8 text-slate-400">المتاح حاليًا هو معاينة تفاعلية تجريبية داخل المتصفح، وليس تطبيقًا منشورًا للتنزيل. بيانات المعاينة تُحفظ محليًا في متصفحك.</p>
+                    </details>
+                    <details class="glass reveal rounded-2xl p-5 sm:p-6">
+                        <summary class="cursor-pointer font-bold text-white">
+                            هل النماذج المعروضة مشاريع عملاء جاهزة؟
+                        </summary>
+                        <p class="mt-4 leading-8 text-slate-400">بعض ما تراه على الموقع نماذج توضيحية أو معاينات لمفاهيم قيد التطوير، وقد وُضّحت حالتها بجوارها. لا تُعد هذه النماذج بحد ذاتها مشاريع عملاء مكتملة.</p>
+                    </details>
+                    <details class="glass reveal rounded-2xl p-5 sm:p-6">
+                        <summary class="cursor-pointer font-bold text-white">
+                            كيف أطلب مشروعًا أو أستفسر عن الدعم والتعديلات؟
+                        </summary>
+                        <p class="mt-4 leading-8 text-slate-400">استخدم نموذج التواصل واذكر فكرة المشروع واحتياجاتك وطريقة الرد المفضلة. نناقش نطاق العمل والتعديلات أو الدعم المطلوبين قبل الاتفاق على المشروع.</p>
+                    </details>
+                </div>
+                <div class="mt-8 text-center">
+                    <a href="#contact" class="btn-primary rounded-xl px-6 py-3 font-bold">لديك سؤال آخر؟ تواصل معنا</a>
+                </div>
+            </div>
+        </section>
+
         <section id="contact" class="section-space">
             <div class="mx-auto max-w-7xl px-5 lg:px-8">
                 <div class="grid gap-10 lg:grid-cols-[.8fr_1.2fr]">
@@ -717,47 +777,78 @@
                         </div>
                     </div>
                     <div class="glass reveal rounded-2xl p-6 sm:p-8">
-                        <form id="contactForm" class="space-y-5">
+                        <form id="contactForm" class="space-y-5" novalidate>
                             <div class="honeypot" aria-hidden="true">
                                 <label for="contactWebsite">اترك هذا الحقل فارغًا</label>
                                 <input id="contactWebsite" name="website" type="text" tabindex="-1" autocomplete="off">
                             </div>
-                            <div class="grid gap-5 sm:grid-cols-2">
+                            <ol class="nexus-stepper" aria-label="خطوات طلب المشروع">
+                                <li aria-current="step" data-step-indicator><span class="nexus-step-number">1</span><span>المشروع</span></li>
+                                <li data-step-indicator><span class="nexus-step-number">2</span><span>التواصل</span></li>
+                                <li data-step-indicator><span class="nexus-step-number">3</span><span>المراجعة</span></li>
+                            </ol>
+                            <p id="formStepStatus" class="text-sm text-slate-400" role="status" aria-live="polite">الخطوة 1 من 3: تفاصيل المشروع</p>
+                            <fieldset class="nexus-form-step" data-form-step>
+                                <legend class="nexus-step-heading" tabindex="-1">أخبرنا عن المشروع</legend>
+                                <div>
+                                    <label for="serviceType" class="mb-2 block text-sm font-bold text-slate-200">ما الخدمة التي تحتاجها؟</label>
+                                    <select id="serviceType" name="service" class="field px-4 py-3">
+                                        <option value="إنشاء موقع إلكتروني">إنشاء موقع إلكتروني</option>
+                                        <option value="تطوير تطبيق هاتف">تطوير تطبيق هاتف</option>
+                                        <option value="تطوير تطبيق ويب">تطوير تطبيق ويب</option>
+                                        <option value="تطوير لعبة">تطوير لعبة</option>
+                                        <option value="ذكاء اصطناعي أو أتمتة">ذكاء اصطناعي أو أتمتة</option>
+                                        <option value="استشارة أمن سيبراني أخلاقي">استشارة أمن سيبراني أخلاقي</option>
+                                        <option value="أخرى">أخرى</option>
+                                    </select>
+                                </div>
+                                <div class="mt-5">
+                                    <label for="projectDetails" class="mb-2 block text-sm font-bold text-slate-200">حدثنا عن فكرتك</label>
+                                    <textarea id="projectDetails" name="details" maxlength="5000" class="field min-h-32 resize-y px-4 py-3" placeholder="ما المشكلة التي تريد حلها؟ وما النتيجة التي تتطلع إليها؟" required></textarea>
+                                </div>
+                                <div class="nexus-step-actions">
+                                    <span></span>
+                                    <button type="button" data-step-next>التالي: بيانات التواصل</button>
+                                </div>
+                            </fieldset>
+                            <fieldset class="nexus-form-step" data-form-step hidden>
+                                <legend class="nexus-step-heading" tabindex="-1">كيف نتواصل معك؟</legend>
                                 <div>
                                     <label for="visitorName" class="mb-2 block text-sm font-bold text-slate-200">الاسم</label>
                                     <input id="visitorName" name="name" class="field px-4 py-3" type="text" autocomplete="name" placeholder="اسمك أو اسم شركتك" required>
                                 </div>
-                                <div>
+                                <div class="mt-5">
                                     <label for="contactMethod" class="mb-2 block text-sm font-bold text-slate-200">طريقة الرد المفضلة</label>
                                     <select id="contactMethod" name="method" class="field px-4 py-3">
                                         <option value="email">البريد الإلكتروني</option>
                                         <option value="discord">Discord</option>
                                     </select>
                                 </div>
-                            </div>
-                            <div>
-                                <label id="visitorContactLabel" for="visitorContact" class="mb-2 block text-sm font-bold text-slate-200">بريدك الإلكتروني</label>
-                                <input id="visitorContact" name="contact" class="field px-4 py-3" type="email" inputmode="email" autocomplete="email" placeholder="name@example.com" required>
-                            </div>
-                            <div>
-                                <label for="serviceType" class="mb-2 block text-sm font-bold text-slate-200">ما الخدمة التي تحتاجها؟</label>
-                                <select id="serviceType" name="service" class="field px-4 py-3">
-                                    <option value="إنشاء موقع إلكتروني">إنشاء موقع إلكتروني</option>
-                                    <option value="تطوير تطبيق هاتف">تطوير تطبيق هاتف</option>
-                                    <option value="تطوير تطبيق ويب">تطوير تطبيق ويب</option>
-                                    <option value="تطوير لعبة">تطوير لعبة</option>
-                                    <option value="ذكاء اصطناعي أو أتمتة">ذكاء اصطناعي أو أتمتة</option>
-                                    <option value="استشارة أمن سيبراني أخلاقي">استشارة أمن سيبراني أخلاقي</option>
-                                    <option value="أخرى">أخرى</option>
-                                </select>
-                            </div>
-                            <div>
-                                <label for="projectDetails" class="mb-2 block text-sm font-bold text-slate-200">حدثنا عن فكرتك</label>
-                                <textarea id="projectDetails" name="details" maxlength="5000" class="field min-h-32 resize-y px-4 py-3" placeholder="ما المشكلة التي تريد حلها؟ وما النتيجة التي تتطلع إليها؟" required></textarea>
-                            </div>
-                            <button type="submit" class="btn-primary w-full rounded-xl px-5 py-3.5 font-bold">
-                                أرسل الطلب <i class="fa-regular fa-paper-plane"></i>
-                            </button>
+                                <div class="mt-5">
+                                    <label id="visitorContactLabel" for="visitorContact" class="mb-2 block text-sm font-bold text-slate-200">بريدك الإلكتروني</label>
+                                    <input id="visitorContact" name="contact" class="field px-4 py-3" type="email" inputmode="email" autocomplete="email" placeholder="name@example.com" required>
+                                </div>
+                                <div class="nexus-step-actions">
+                                    <button type="button" data-step-back>رجوع</button>
+                                    <button type="button" data-step-next>التالي: مراجعة الطلب</button>
+                                </div>
+                            </fieldset>
+                            <fieldset class="nexus-form-step" data-form-step hidden>
+                                <legend class="nexus-step-heading" tabindex="-1">راجع طلبك قبل الإرسال</legend>
+                                <dl class="nexus-review">
+                                    <div><dt>الخدمة</dt><dd id="requestReviewService"></dd></div>
+                                    <div><dt>تفاصيل الفكرة</dt><dd id="requestReviewDetails"></dd></div>
+                                    <div><dt>الاسم</dt><dd id="requestReviewName"></dd></div>
+                                    <div><dt>طريقة الرد</dt><dd id="requestReviewMethod"></dd></div>
+                                    <div><dt>بيانات التواصل</dt><dd id="requestReviewContact"></dd></div>
+                                </dl>
+                                <div class="nexus-step-actions">
+                                    <button type="button" data-step-back>رجوع للتعديل</button>
+                                    <button type="submit">
+                                        أرسل الطلب <i class="fa-regular fa-paper-plane" aria-hidden="true"></i>
+                                    </button>
+                                </div>
+                            </fieldset>
                             <p id="formStatus" class="min-h-6 text-center text-sm text-cyan-200" role="status" aria-live="polite"></p>
                         </form>
                     </div>
@@ -766,6 +857,17 @@
         </section>
     </main>
 
+    <dialog id="siteSearchDialog" class="nexus-search-dialog" aria-labelledby="siteSearchTitle">
+        <div class="nexus-search-heading">
+            <h2 id="siteSearchTitle">ابحث في NEXUS</h2>
+            <button id="siteSearchClose" class="nexus-search-close" type="button" aria-label="إغلاق البحث">إغلاق</button>
+        </div>
+        <label class="sr-only" for="siteSearchInput">ابحث عن خدمة أو مشروع</label>
+        <input id="siteSearchInput" class="nexus-search-input" type="search" autocomplete="off" placeholder="مثال: تطوير المواقع أو NEXUS Life">
+        <ul id="siteSearchResults" class="nexus-search-results" aria-label="نتائج البحث"></ul>
+        <p id="siteSearchEmpty" class="nexus-search-empty" role="status" aria-live="polite">اكتب اسم خدمة أو مشروع للبحث.</p>
+    </dialog>
+
     <footer class="border-t border-cyan-300/20 bg-[#030816]/90">
         <div class="mx-auto flex max-w-7xl flex-col gap-5 px-5 py-8 text-center sm:flex-row sm:items-center sm:justify-between sm:text-right lg:px-8">
             <a href="#home" class="inline-flex items-center gap-3 text-lg font-black tracking-[.15em] text-white" aria-label="NEXUS - العودة إلى الرئيسية">
@@ -773,9 +875,15 @@
                 <span>NEXUS<span class="text-cyan-300">.</span></span>
             </a>
             <p class="text-sm text-slate-500">© 2026 شركة NEXUS للتقنية · Discover . Learn . Enjoy</p>
-            <a href="#home" class="text-sm text-slate-400 transition hover:text-cyan-200">العودة إلى الأعلى ↑</a>
+            <div class="flex items-center justify-center gap-5">
+                <a href="#faq" class="text-sm text-slate-400 transition hover:text-cyan-200">الأسئلة الشائعة</a>
+                <a href="#home" class="text-sm text-slate-400 transition hover:text-cyan-200">العودة إلى الأعلى ↑</a>
+            </div>
         </div>
     </footer>
+    <button class="nexus-back-to-top" data-back-to-top type="button" aria-label="العودة إلى أعلى الصفحة" hidden>
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m5 14 7-7 7 7"></path><path d="M12 7v13"></path></svg>
+    </button>
 
     <script>
         (function () {
@@ -820,7 +928,61 @@
             const visitorContact = document.getElementById('visitorContact');
             const visitorContactLabel = document.getElementById('visitorContactLabel');
             const submitButton = form.querySelector('button[type="submit"]');
+            const formSteps = Array.from(form.querySelectorAll('[data-form-step]'));
+            const stepIndicators = Array.from(form.querySelectorAll('[data-step-indicator]'));
+            const formStepStatus = document.getElementById('formStepStatus');
+            const stepNavigationButtons = form.querySelectorAll('[data-step-next], [data-step-back]');
+            let activeFormStep = 0;
             const contactApiUrl = 'https://nexus-contact-relay.moukhtarabdehayb.workers.dev/api/contact';
+            const formStepNames = ['تفاصيل المشروع', 'بيانات التواصل', 'مراجعة الطلب'];
+            function showFormStep(index, focusHeading) {
+                activeFormStep = index;
+                formSteps.forEach(function (step, stepIndex) {
+                    step.hidden = stepIndex !== activeFormStep;
+                });
+                stepIndicators.forEach(function (indicator, stepIndex) {
+                    if (stepIndex === activeFormStep) {
+                        indicator.setAttribute('aria-current', 'step');
+                    } else {
+                        indicator.removeAttribute('aria-current');
+                    }
+                    indicator.classList.toggle('is-complete', stepIndex < activeFormStep);
+                });
+                formStepStatus.textContent = 'الخطوة ' + (activeFormStep + 1) + ' من ' + formSteps.length + ': ' + formStepNames[activeFormStep];
+                if (focusHeading !== false) {
+                    const heading = formSteps[activeFormStep].querySelector('.nexus-step-heading');
+                    if (heading) heading.focus();
+                }
+            }
+            function validateActiveStep() {
+                const controls = formSteps[activeFormStep].querySelectorAll('input, select, textarea');
+                for (const control of controls) {
+                    if (!control.checkValidity()) {
+                        control.reportValidity();
+                        return false;
+                    }
+                }
+                return true;
+            }
+            function updateRequestReview() {
+                document.getElementById('requestReviewService').textContent = serviceType.options[serviceType.selectedIndex].text;
+                document.getElementById('requestReviewDetails').textContent = document.getElementById('projectDetails').value;
+                document.getElementById('requestReviewName').textContent = document.getElementById('visitorName').value;
+                document.getElementById('requestReviewMethod').textContent = contactMethod.options[contactMethod.selectedIndex].text;
+                document.getElementById('requestReviewContact').textContent = visitorContact.value;
+            }
+            form.querySelectorAll('[data-step-next]').forEach(function (button) {
+                button.addEventListener('click', function () {
+                    if (!validateActiveStep()) return;
+                    if (activeFormStep === formSteps.length - 2) updateRequestReview();
+                    showFormStep(activeFormStep + 1);
+                });
+            });
+            form.querySelectorAll('[data-step-back]').forEach(function (button) {
+                button.addEventListener('click', function () {
+                    showFormStep(Math.max(0, activeFormStep - 1));
+                });
+            });
             function updateContactInput() {
                 const prefersDiscord = contactMethod.value === 'discord';
                 visitorContact.type = prefersDiscord ? 'text' : 'email';
@@ -838,10 +1000,18 @@
             });
             form.addEventListener('submit', async function (event) {
                 event.preventDefault();
+                if (activeFormStep < formSteps.length - 1) {
+                    if (validateActiveStep()) {
+                        if (activeFormStep === formSteps.length - 2) updateRequestReview();
+                        showFormStep(activeFormStep + 1);
+                    }
+                    return;
+                }
                 if (!form.reportValidity()) return;
                 const data = new FormData(form);
                 const originalContent = submitButton.innerHTML;
                 submitButton.disabled = true;
+                stepNavigationButtons.forEach(function (button) { button.disabled = true; });
                 submitButton.innerHTML = '<i class="fa-solid fa-spinner fa-spin"></i> جارٍ الإرسال...';
                 formStatus.classList.remove('text-rose-300', 'text-emerald-300');
                 formStatus.textContent = 'جارٍ إرسال طلبك...';
@@ -876,6 +1046,8 @@
                     }
 
                     form.reset();
+                    updateContactInput();
+                    showFormStep(0, false);
                     formStatus.classList.add('text-emerald-300');
                     formStatus.textContent = 'تم إرسال طلبك بنجاح. سنراجعه ونتواصل معك عبر الطريقة التي اخترتها.';
                 } catch (error) {
@@ -883,6 +1055,7 @@
                     formStatus.textContent = error.message || 'تعذر إرسال الطلب حاليًا. حاول لاحقًا.';
                 } finally {
                     submitButton.disabled = false;
+                    stepNavigationButtons.forEach(function (button) { button.disabled = false; });
                     submitButton.innerHTML = originalContent;
                 }
             });

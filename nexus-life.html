@@ -21,6 +21,8 @@
   <meta name="twitter:image" content="https://nexus-site-3tw.pages.dev/1da9e777-5c14-481a-a0c3-1c78c0915d08.png">
   <title>NEXUS Life | تنظيم الدراسة والمهام والعادات</title>
   <link rel="stylesheet" href="tailwind.min.css">
+  <link rel="stylesheet" href="nexus-ui.css">
+  <script src="nexus-ui.js" defer></script>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
@@ -40,12 +42,18 @@
   </style>
 </head>
 <body class="min-h-screen bg-[#080f1c] text-slate-100 selection:bg-sky-400/30">
+  <div class="nexus-scroll-progress" data-scroll-progress role="progressbar" aria-label="تقدم التمرير" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><span></span></div>
   <div class="pointer-events-none fixed inset-0 overflow-hidden" aria-hidden="true">
     <div class="absolute -top-32 -right-24 h-80 w-80 rounded-full bg-sky-500/10 blur-3xl"></div>
     <div class="absolute top-[45%] -left-24 h-72 w-72 rounded-full bg-emerald-500/10 blur-3xl"></div>
   </div>
 
   <main class="relative mx-auto max-w-6xl px-4 pb-10 pt-5 sm:px-6 lg:px-8">
+    <nav class="nexus-breadcrumb" aria-label="مسار التنقل">
+      <a href="./">NEXUS</a>
+      <span aria-hidden="true">/</span>
+      <span aria-current="page">NEXUS Life</span>
+    </nav>
     <header class="glass rounded-3xl p-5 shadow-glow sm:p-7">
       <div class="flex flex-col gap-6 md:flex-row md:items-center md:justify-between">
         <div>
@@ -58,7 +66,6 @@
             <div>
               <h1 class="text-2xl font-black tracking-tight sm:text-3xl">NEXUS <span class="text-sky-400">Life</span></h1>
               <p class="mt-1 text-sm text-slate-400">خطوة صغيرة اليوم، تصنع فرقاً غداً.</p>
-              <a href="./" class="focus-ring mt-2 inline-flex rounded-md text-xs font-semibold text-sky-300 hover:text-sky-200">العودة إلى مشاريع NEXUS</a>
             </div>
           </div>
         </div>
@@ -183,6 +190,9 @@
     </footer>
   </main>
 
+  <button class="nexus-back-to-top" data-back-to-top type="button" aria-label="العودة إلى أعلى الصفحة" hidden>
+    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m5 14 7-7 7 7"></path><path d="M12 7v13"></path></svg>
+  </button>
   <div id="toast" class="pointer-events-none fixed bottom-5 left-1/2 z-50 -translate-x-1/2 translate-y-4 rounded-full border border-slate-700 bg-slate-900 px-4 py-2 text-sm font-semibold text-slate-100 opacity-0 shadow-xl transition-all" role="status" aria-live="polite"></div>
 
   <script>

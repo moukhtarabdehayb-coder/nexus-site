@@ -1,0 +1,420 @@
+:root {
+  --nexus-ink: #090d16;
+  --nexus-panel: rgba(15, 23, 42, .68);
+  --nexus-silver: #cbd5e1;
+  --nexus-muted: #9aa8bd;
+  --nexus-blue: #38bdf8;
+  --nexus-cyan: #06bff2;
+  --nexus-indigo: #7257f5;
+  --nexus-line: rgba(148, 163, 184, .2);
+  --nexus-focus: #67e8f9;
+}
+
+:where(a, button, input, select, textarea, summary, legend):focus-visible {
+  outline: 3px solid var(--nexus-focus);
+  outline-offset: 3px;
+}
+
+.nexus-desktop-nav {
+  display: none;
+  align-items: center;
+}
+
+.nexus-menu-toggle {
+  display: grid;
+}
+
+.nexus-mobile-menu.hidden,
+.nexus-mobile-menu[hidden] {
+  display: none !important;
+}
+
+.nexus-scroll-progress {
+  position: fixed;
+  inset-block-start: 0;
+  inset-inline-start: 0;
+  z-index: 100;
+  width: 100%;
+  height: 3px;
+  pointer-events: none;
+}
+
+.nexus-scroll-progress span {
+  display: block;
+  width: 0;
+  height: 100%;
+  background: linear-gradient(90deg, var(--nexus-blue), var(--nexus-silver));
+}
+
+.nexus-back-to-top,
+.nexus-search-trigger {
+  display: grid;
+  place-items: center;
+  color: var(--nexus-silver);
+  background: rgba(9, 13, 22, .94);
+  border: 1px solid var(--nexus-line);
+  cursor: pointer;
+  transition: color .18s ease, border-color .18s ease, background .18s ease;
+}
+
+.nexus-search-trigger {
+  width: 2.5rem;
+  height: 2.5rem;
+  flex: 0 0 auto;
+  border-radius: .75rem;
+}
+
+.nexus-search-trigger svg {
+  width: 1.15rem;
+  height: 1.15rem;
+  fill: none;
+  stroke: currentColor;
+  stroke-linecap: round;
+  stroke-width: 1.8;
+}
+
+.nexus-back-to-top {
+  position: fixed;
+  inset-inline-end: 1rem;
+  inset-block-end: 1rem;
+  z-index: 40;
+  width: 2.75rem;
+  height: 2.75rem;
+  border-radius: 50%;
+  box-shadow: 0 8px 28px rgba(0, 0, 0, .35);
+}
+
+.nexus-back-to-top[hidden] {
+  display: none !important;
+}
+
+.nexus-back-to-top:hover,
+.nexus-search-trigger:hover {
+  color: #fff;
+  border-color: var(--nexus-blue);
+  background: rgba(14, 165, 233, .16);
+}
+
+.nexus-back-to-top svg {
+  width: 1.2rem;
+  height: 1.2rem;
+  fill: none;
+  stroke: currentColor;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  stroke-width: 2;
+}
+
+.nexus-search-dialog {
+  width: min(92vw, 42rem);
+  max-width: none;
+  max-height: min(84vh, 42rem);
+  margin: auto;
+  padding: 1.25rem;
+  overflow: auto;
+  color: #e8eef8;
+  background: var(--nexus-ink);
+  border: 1px solid rgba(56, 189, 248, .35);
+  border-radius: 1.25rem;
+  box-shadow: 0 30px 100px rgba(0, 0, 0, .7);
+}
+
+.nexus-search-dialog::backdrop {
+  background: rgba(1, 4, 10, .78);
+  backdrop-filter: blur(7px);
+}
+
+.nexus-search-heading,
+.nexus-search-result {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 1rem;
+}
+
+.nexus-search-heading h2 {
+  margin: 0;
+  color: #fff;
+  font-size: 1.35rem;
+  font-weight: 800;
+}
+
+.nexus-search-close {
+  padding: .35rem .65rem;
+  color: var(--nexus-silver);
+  background: transparent;
+  border: 1px solid var(--nexus-line);
+  border-radius: .6rem;
+  cursor: pointer;
+}
+
+.nexus-search-input {
+  width: 100%;
+  margin-block: 1rem .75rem;
+  padding: .85rem 1rem;
+  color: #fff;
+  background: rgba(3, 8, 22, .8);
+  border: 1px solid var(--nexus-line);
+  border-radius: .75rem;
+  font: inherit;
+}
+
+.nexus-search-input::placeholder {
+  color: #94a3b8;
+}
+
+.nexus-search-results {
+  display: grid;
+  gap: .55rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.nexus-search-results a {
+  display: block;
+  padding: .8rem .9rem;
+  color: var(--nexus-silver);
+  background: rgba(255, 255, 255, .035);
+  border: 1px solid rgba(255, 255, 255, .08);
+  border-radius: .75rem;
+}
+
+.nexus-search-results a:hover,
+.nexus-search-results a:focus-visible {
+  color: #fff;
+  border-color: rgba(56, 189, 248, .55);
+  background: rgba(14, 165, 233, .1);
+}
+
+.nexus-search-results strong,
+.nexus-search-results span {
+  display: block;
+}
+
+.nexus-search-results strong {
+  margin-block-end: .2rem;
+  color: #fff;
+}
+
+.nexus-search-results span,
+.nexus-search-empty {
+  color: var(--nexus-muted);
+  font-size: .9rem;
+  line-height: 1.7;
+}
+
+.nexus-search-empty {
+  margin: .75rem 0 0;
+}
+
+.nexus-breadcrumb {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: .5rem;
+  margin-block-end: 1rem;
+  color: var(--nexus-muted);
+  font-size: .85rem;
+}
+
+.nexus-breadcrumb a {
+  color: var(--nexus-blue);
+}
+
+.nexus-breadcrumb [aria-current="page"] {
+  color: var(--nexus-silver);
+}
+
+.nexus-game-home {
+  padding: .55rem .8rem;
+  color: var(--nexus-silver);
+  background: rgba(7, 17, 31, .82);
+  border: 1px solid var(--nexus-line);
+  border-radius: .75rem;
+  font-size: .85rem;
+}
+
+.nexus-game-exit {
+  position: absolute;
+  inset-block-start: 3.75rem;
+  inset-inline-start: .75rem;
+  z-index: 30;
+  pointer-events: auto;
+}
+
+.nexus-prototype-badge {
+  display: inline-flex;
+  align-items: center;
+  padding: .35rem .65rem;
+  color: var(--nexus-silver);
+  background: rgba(56, 189, 248, .1);
+  border: 1px solid rgba(56, 189, 248, .32);
+  border-radius: 999px;
+  font-size: .75rem;
+  font-weight: 700;
+}
+
+.nexus-form-step {
+  min-width: 0;
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+
+.nexus-form-step[hidden] {
+  display: none !important;
+}
+
+.nexus-stepper {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: .5rem;
+  margin-block-end: 1.5rem;
+  padding: 0;
+  list-style: none;
+}
+
+.nexus-stepper li {
+  display: flex;
+  align-items: center;
+  gap: .45rem;
+  min-width: 0;
+  padding: .55rem .65rem;
+  color: var(--nexus-muted);
+  border: 1px solid rgba(148, 163, 184, .16);
+  border-radius: .75rem;
+  font-size: .82rem;
+}
+
+.nexus-stepper li[aria-current="step"] {
+  color: #fff;
+  border-color: rgba(56, 189, 248, .58);
+  background: rgba(14, 165, 233, .1);
+}
+
+.nexus-stepper li.is-complete {
+  color: var(--nexus-silver);
+  border-color: rgba(56, 189, 248, .3);
+}
+
+.nexus-stepper li.is-complete .nexus-step-number {
+  color: #07101c;
+  background: var(--nexus-blue);
+}
+
+.nexus-step-number {
+  display: grid;
+  place-items: center;
+  width: 1.55rem;
+  height: 1.55rem;
+  flex: 0 0 auto;
+  color: #07101c;
+  background: var(--nexus-silver);
+  border-radius: 50%;
+  font-weight: 800;
+}
+
+.nexus-stepper li[aria-current="step"] .nexus-step-number {
+  background: var(--nexus-blue);
+}
+
+.nexus-step-heading {
+  margin: 0 0 1rem;
+  color: #fff;
+  font-size: 1.1rem;
+  font-weight: 800;
+}
+
+.nexus-step-actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: .75rem;
+  margin-block-start: 1.5rem;
+}
+
+.nexus-step-actions button {
+  min-height: 2.75rem;
+  padding: .65rem 1rem;
+  color: #e8eef8;
+  background: rgba(255, 255, 255, .04);
+  border: 1px solid var(--nexus-line);
+  border-radius: .75rem;
+  font: inherit;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.nexus-step-actions button[data-step-next],
+.nexus-step-actions button[type="submit"] {
+  color: #031526;
+  background: linear-gradient(110deg, #22d3ee, #0ea5e9);
+  border-color: rgba(165, 243, 252, .72);
+}
+
+.nexus-step-actions button:disabled {
+  cursor: wait;
+  opacity: .65;
+}
+
+.nexus-review {
+  display: grid;
+  gap: .75rem;
+  margin: 0;
+}
+
+.nexus-review div {
+  padding: .75rem;
+  background: rgba(255, 255, 255, .035);
+  border: 1px solid rgba(255, 255, 255, .08);
+  border-radius: .7rem;
+}
+
+.nexus-review dt {
+  margin-block-end: .25rem;
+  color: var(--nexus-muted);
+  font-size: .8rem;
+}
+
+.nexus-review dd {
+  margin: 0;
+  color: #e8eef8;
+  overflow-wrap: anywhere;
+  white-space: pre-wrap;
+}
+
+@media (min-width: 1200px) {
+  .nexus-desktop-nav {
+    display: flex;
+  }
+
+  .nexus-menu-toggle,
+  .nexus-mobile-menu {
+    display: none !important;
+  }
+}
+
+@media (max-width: 420px) {
+  .nexus-search-dialog {
+    width: calc(100vw - 1rem);
+    padding: 1rem;
+  }
+
+  .nexus-stepper li {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto !important;
+  }
+
+  .nexus-back-to-top,
+  .nexus-search-trigger,
+  .nexus-search-results a {
+    transition-duration: .01ms !important;
+  }
+}
